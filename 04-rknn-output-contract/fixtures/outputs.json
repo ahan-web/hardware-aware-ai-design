@@ -1,0 +1,25 @@
+{
+  "reference": {
+    "boxes": [16, 24, 364, 196, 32, 56, 480, 232],
+    "scores": [0.87, 0.12, 0.19, 0.73]
+  },
+  "limits": {"box_error": 1, "score_error": 0.003, "threshold": 0.70},
+  "contracts": {
+    "split": [["boxes", [2, 4], "int8", 2, -128], ["scores", [2, 2], "int8", 0.00390625, -128]],
+    "packed": [["rows", [2, 6], "int8", 4, -128]],
+    "float": [["rows", [2, 6], "float32", null, null]]
+  },
+  "buffers": {
+    "xy": {"meta": ["boxes", [2, 4], "int8", 2, -128], "data": [-120, -116, 54, -30, -112, -100, 112, -12]},
+    "ab": {"meta": ["scores", [2, 2], "int8", 0.00390625, -128], "data": [95, -97, -79, 59]},
+    "joined": {"meta": ["rows", [2, 6], "int8", 4, -128], "data": [-124, -122, -37, -79, -128, -128, -120, -114, -8, -70, -128, -128]},
+    "real": {"meta": ["rows", [2, 6], "float32", null, null], "data": [16, 24, 364, 196, 0.87, 0.12, 32, 56, 480, 232, 0.19, 0.73]}
+  },
+  "cases": {
+    "split": ["split", ["xy", "ab"], "dequantize"],
+    "packed": ["packed", ["joined"], "dequantize"],
+    "swapped": ["split", ["ab", "xy"], "dequantize"],
+    "float": ["float", ["real"], "identity"],
+    "twice": ["float", ["real"], "dequantize"]
+  }
+}
