@@ -1,6 +1,6 @@
 # Hardware-Aware Object Detection on RK3588
 
-A small object disappears from the final list. Should you change the training data, the exported graph, the decoder or the model itself? These eleven independent Python exercises show how to isolate the cause before deciding whether to retrain.
+A small object disappears from the final list. Should you change the training data, the exported graph, the decoder or the model itself? These twelve independent Python exercises show how to isolate the cause before deciding whether to retrain.
 
 The design questions come from work with YOLO and the RKNPU. **Every example uses synthetic inputs on a host CPU.** You can reproduce the checks without a board, weights, a camera or a conversion tool.
 
@@ -16,6 +16,7 @@ The Python implementations and fixtures were written for these exercises. The co
 
 Applied cases  | 08 Trace a missing candidate | 09 Compare I/O paths
 Design checks  | 10 Trace temporary writes   | 11 Review a replay
+Camera input   | 12 Check orientation, sampling and box geometry
 ```
 
 The arrows show the order of investigation. Each folder has its own inputs and assumptions. You can start anywhere.
@@ -36,8 +37,9 @@ The arrows show the order of investigation. Each folder has its own inputs and a
 | 09 | [Why Better Throughput Made Me Recheck Latency on the RK3588](09-why-hardware-aware-design/ARTICLE.md) | [RK3588에서 처리량이 늘자 지연 시간을 다시 확인한 이유](09-why-hardware-aware-design/ARTICLE.ko.md) | [PNG](09-why-hardware-aware-design/cover.png) |
 | 10 | [Did Fusion Remove the Write?](10-layout-and-fusion/ARTICLE.md) | [연산을 융합하면 중간 쓰기도 사라질까?](10-layout-and-fusion/ARTICLE.ko.md) | [PNG](10-layout-and-fusion/cover.png) |
 | 11 | [From a Hot Stage to a Repeatable Design Decision](11-profile-to-replay/ARTICLE.md) | [프로파일로 변경 대상을 고르고 설계 판단을 재현하는 법](11-profile-to-replay/ARTICLE.ko.md) | [PNG](11-profile-to-replay/cover.png) |
+| 12 | [Can a Perfect Box Hide a Distorted Camera Input?](12-camera-input-geometry/ARTICLE.md) | [박스 좌표가 정확해도 모델이 보는 영상은 왜 달라질까?](12-camera-input-geometry/ARTICLE.ko.md) | [PNG](12-camera-input-geometry/cover.png) |
 
-[When should a miss trigger retraining?](00-overview/ADR.md) · [Layout decision](10-layout-and-fusion/ADR.md) · [Replay decision](11-profile-to-replay/ADR.md)
+[When should a miss trigger retraining?](00-overview/ADR.md) · [Layout decision](10-layout-and-fusion/ADR.md) · [Replay decision](11-profile-to-replay/ADR.md) · [Camera input decision](12-camera-input-geometry/ADR.md)
 
 ## Try one decision
 
@@ -74,6 +76,7 @@ Expect exit 1. The coordinates still match, but all four probabilities reconstru
 | [09 I/O comparison](09-why-hardware-aware-design/) | Does the faster path help at both loads? | Direct access earns review under the steady schedule. The sparse schedule keeps the packed path. |
 | [10 Layout and fusion](10-layout-and-fusion/) | Does a shorter profile prove a write disappeared? | The same label covers six temporary elements written, zero or an unknown count. |
 | [11 Profile to replay](11-profile-to-replay/) | Should a change advance to independent replay? | All four synthetic pairs qualify. A single late frame can reverse the decision. |
+| [12 Camera input](12-camera-input-geometry/) | What can a correct overlay hide? | Both transforms recover the original box. One turns a square into a rectangle. |
 
 ## Run and test
 
@@ -89,7 +92,7 @@ To run all suites from the repository root, use a separate working directory for
 
 ```sh
 (
-  for exercise in 0[1-9]-*/ 1[01]-*/; do
+  for exercise in 0[1-9]-*/ 1[012]-*/; do
     (cd "$exercise" && python3 -B -m unittest discover -s tests -v) || exit 1
   done
 )

@@ -4,84 +4,92 @@
 
 ![Candidate p/B can be removed at site selection or during suppression across classes](cover.png)
 
-*One missing label can send a developer back to training. I follow the evidence from the validation split to the last box the application kept.*
+*Lowering the threshold found another object. The one I was looking for was still missing. Here’s how I trace a detection from the training records to the last box an application keeps.*
 
 ## Start with the missing ID
 
-Imagine a frame with two overlapping annotations. The application draws a confident box in the right place, yet the second label is missing. Someone suggests lowering the confidence threshold. Someone else wants to add more examples to the next training run. Both suggestions are reasonable enough to cost a team a considerable amount of time.
+A developer shows you two detection reports for the same frame. After a change in class selection, the detector lost a match. Lowering the confidence threshold brought the match count back to its original value. Would you ship that change?
 
-I start by giving each annotation an ID. Then I ask for the earliest point at which the application had enough information to find that particular target. If the second class had a strong score and a rule discarded it, we have an experiment we can run before anyone starts training. If the score was already absent, the same experiment will send us further upstream.
+I’d ask the developer to point to the object that prompted the change. In the synthetic replay below, one switch recovers a distant target while leaving the original miss exactly where it was. Two other switches can make the same label disappear for different reasons. Trace the runner-up through selection and suppression to tell them apart.
 
-I came to this problem while reviewing an existing YOLO integration. The application, trained checkpoints and framework were already there. My role was to reconstruct the comparisons, inspect how the application handled its inputs and outputs, and work out which conclusions the evidence supported. The examples later in this article use a new synthetic frame. It lets us examine a real kind of decision without treating the invented objects as observations from the application.
+I came to this question while reviewing an existing YOLO integration. I reconstructed model comparisons and followed the application’s input and output paths. Some findings came from reading code, others from controlled runs with test checkpoints. I keep those records separate. Finding a rule in a decoder tells me where to put a probe. It takes a trace from a particular frame to say the rule cost us a detection.
 
-## 1. Who decided what counts as a miss?
+## 1. Which examples picked the checkpoint?
 
-My first stop is the list of examples behind the score. In the review, some validation material also appeared in training. An attractive number in a training record then became difficult to interpret. It could still help diagnose the training run. It could say very little about performance on a genuinely independent collection.
+The training curve looked encouraging. Following the saved model back to its epoch changed the question. The selected checkpoint corresponded to the peak validation mean average precision across several overlap thresholds. The last epoch had a slightly better score at a single overlap threshold and a slightly worse average across thresholds. Even before deployment, “best” depended on which column I read.
 
-I would compare source identities as well as filenames. A crop, a resized copy and a neighboring frame from a short sequence can carry much of the same evidence. If related material crosses the split, I group the source material before drawing a new split. For an existing checkpoint, I document what I can establish about the original training set and which examples remain uncertain.
+Then I checked what had earned that score. A new validation subset appeared in both the training and validation lists. The older lists shared exact paths, and filenames also pointed to neighboring frames from the same recordings on opposite sides of the split. Renaming every file or dropping byte-for-byte duplicates would leave that last problem intact.
 
-A second question is easy to forget. Did anyone review the class in this image? A blank annotation file can describe an empty scene, an incomplete review or an export failure. Those cases have different meanings for a detector that produces a box. I want an explicit record of which image and class combinations were checked, including confirmed absence.
+Folding more examples into a final training run can make sense. Here the overlapping validation set also helped select the checkpoint. The run summary marked a separate test set as unused. I couldn’t treat the selection score as evidence of performance on unfamiliar scenes, or estimate how much overlap had helped it.
 
-In the application investigation, a fixed collection supported a narrower diagnostic comparison. Coverage of negative examples and independence from all training material remained limited. I would carry unmatched predictions forward for review under those conditions. Calling them confirmed false alarms would turn an annotation gap into an accusation about the model.
+For a repeat, group by source sequence and event before generating crops or mirrored copies. Reserve independent scenes before choosing the model, thresholds or quantization calibration images. On a clean validation split, compare the selected and final checkpoints with identical preprocessing and decoding. Keep a breakdown by object size and viewing conditions. Lock the choice before opening the test set.
 
-For a paired comparison, make two lists of target IDs. Which previously found targets disappeared, and which previously missed ones appeared? Equal totals can hide a complete exchange between the lists. I also keep the ranking metric separate from the count at the application's operating threshold. A change in score order and a change in the number of scores above a cutoff can point in different directions.
+Then check which labels someone actually reviewed. The training report listed metrics for classes that lacked verified annotations in a separate diagnostic collection. That collection supported paired comparisons on a narrower set of positive images. It couldn’t establish a false alarm rate on empty scenes. I record confirmed absence separately from missing review and ask a second reviewer to resolve ambiguous examples. Otherwise an apparent improvement can come from quietly changing which predictions count.
 
 ## 2. Did the exported graph preserve the calculation?
 
-A checkpoint can load cleanly into a graph that computes a different function. I learned to look particularly closely at operations that have no learned parameters. A weight comparison has very little to say about an activation that came from a default in the code used to rebuild the graph.
+A checkpoint loaded successfully. The learned arrays agreed. Yet in one reconstruction, a place where the saved model passed its input through unchanged had acquired a nonlinear activation. There were no weights in that operation for the usual comparison to catch.
 
-In one reconstruction, a location that should have passed its input through unchanged applied a nonlinear activation instead. The stored arrays could still look reassuring. Checking the saved structure exposed the difference. The corrected export needed its own comparison, and the earlier graph remained useful as evidence of the failure.
+The reference I needed was the model saved during training, including the exponential moving average of its weights and the operations around them. Checking a rebuilt model against its own export would simply let both sides repeat the mistake. I kept the first graph for diagnosis and compared a corrected floating-point export with the saved reference on identical input tensors.
 
-My practical sequence is to save the exact input tensor and run it through the training reference and the floating point export. Compare the operation at the suspect location, then compare raw coordinates and scores before decoding. Finally run the same decoder on both outputs and record the selected indices, classes and order.
+I check raw box coordinates and class scores first, with tolerances set in advance. Then I run the same decoder and compare candidate indices, classes and order. In the corrected comparison the numbers differed slightly while the checked decisions agreed. That distinction matters near a tie. A small change can swap the winning label or decide which box gets to suppress another. Repeat the comparison for every checkpoint you intend to use.
 
-That last step matters whenever two candidates are close. A tiny numerical difference can swap the winner at one location or change which box reaches suppression first. I would set tolerances before examining the results and keep a separate list of changes in final decisions. If a second checkpoint behaves differently, it gets a separate verdict. A successful reconstruction of its neighbor cannot certify it.
+## 3. Which image reached the detector?
 
-## 3. Did the display path change the model input?
+The application resized a frame to the display dimensions and fed that intermediate image into a second resize with padding. The last step preserved the proportions it received. The first could already have changed them. A setting that worked for one camera shape became a model input setting when the source got wider.
 
-A frame that looks right in a window can reach the detector through a surprisingly long sequence of operations. The application may resize it for display, take that intermediate image as a convenient input and resize it again for the model. At a small object boundary, the first interpolation may already have combined the few pixels that distinguish the object from its surroundings.
+Try a synthetic 24 × 12 frame with a square six units on each side. Resize to 12 × 9 for display, then to 16 × 12 and add two rows above and below. The square now spans 4 × 6. Undo both transforms and its box comes back perfectly. Letterbox the source directly into the same 16 × 16 canvas and it spans 4 × 4. Which shape did the training pipeline present?
 
-In the review that was a plausible source of lost information. Establishing its effect on accuracy requires a controlled replay. I would capture the source pixels once and branch from that point. One branch reproduces the existing sequence. The other goes directly from the same source to the model input. I keep channel order, color range, padding convention and the decoder fixed wherever the comparison permits.
+First bypass the intermediate resize while keeping the 16 × 12 content and padding fixed. Compare interpolated pixels around the target and its scores. Then change the fit policy alone. Preserving the proportions also shrinks the target here. This comparison measures the combined effect of changes in shape and size.
 
-For each branch I record the scale and padding actually applied after rounding. Take a corner of an annotation through the forward transform, then undo the padding and scale in reverse order. Check the recovered position against the source coordinates. A consistent offset across many boxes is a reason to revisit geometry before looking for a training problem.
+Direction deserves its own check. With sensor correction off, a comparison of brightness patterns indicated a half-turn at the model input in a test with the built-in camera. A separate demo had shown an upright preview with correction enabled. The usual stream supplied no frames during the check. Its orientation and the effect on accuracy remained open.
 
-Even a perfect coordinate round trip can hide different pixel values. Look at the tensor around the small target and compare the candidate scores for its ID on both branches. If the pixels change and the decisions agree, keep both observations. If detections change, repeat the test across reviewed scenes before assigning a direction or size to the accuracy effect.
+The training settings I inspected allowed horizontal flips and disabled vertical flips and angle augmentation. A mirror image and a half-turn move the upper left corner to different places. Follow a different mark in each corner through capture, the shared buffer, the display and the tensor submitted for inference. Rotate only the preview and the model still sees the same pixels. Apply a half-turn twice along one path and the two corrections cancel.
 
 ## 4. Where did the score first change?
 
-At this point I want to know which bytes entered inference. Two calls that name the same image can disagree about row padding, channel order or the numerical range. I compare logical input values first and check the declared tensor type and layout. Then I inspect the raw output buffers before allowing a decoder to interpret them.
+I start with the frame ID, the inference request ID and the buffer that held the pixels. With asynchronous work, verify that the buffer remains valid until its last reader finishes. Then compare row stride, channel order, range, layout and data type. Inspect the raw outputs before the decoder can hide a mismatch.
 
-Coordinates and class probabilities can occupy very different numerical ranges. A single quantization scale for a combined output can leave too few representable values for the scores. Splitting the outputs gives a way to test that explanation. I would compare the scale and zero point on each branch, restore the values once and check their distribution against the floating point reference.
+In two experiments I traced similarly low scores to different points in the pipeline. In one output format a single quantization scale covered both large coordinates and small probabilities. The scores collapsed to zero. I check how many integer codes can represent the score range, then compare separate outputs using their own scales and zero points. I also check whether the selected decoder receives logits or probabilities before applying any activation.
 
-The review also encountered a different failure. Moving part of the calculation out of the device path in a diagnostic comparison brought scores back on a tested input. That observation put an execution boundary under suspicion. It did not establish a recovery in accuracy across the evaluation set. A change in precision or an extra conversion at that boundary could also matter. I would repeat the test on the RKNPU with the same model input before recommending a change to the application.
+In a separate RKNPU experiment, the first intermediate difference from a host calculation appeared early. Feeding intermediate device values into the reference tail still produced a strong score. Farther along the classification branch, many activation outputs had settled on the same value. Replacing those values in a replay brought the score back. Restoring them made it collapse again.
 
-The useful next step is to compare corresponding intermediate tensors on both sides of the suspected operation. Check the last point that agrees and the first one that diverges. Keep the original input and restore each change separately. This gives the person investigating the runtime a much smaller problem than a screenshot with an empty rectangle.
+That intervention concerned one input. A separate run moved part of the calculation to the CPU and recovered some average precision on the diagnostic collection, at a processing cost. I’d classify this as an inference investigation. The reason for the repeated value inside the device remained unresolved. A successful conversion alone could never have answered that question.
 
 ## 5. Which rule discarded the candidate?
 
-The existing application retained the strongest class at a location. Once that choice was made, a later score threshold could only act on the survivors. I wanted to know how often that rule mattered. The review established the rule itself. The number of real misses attributable to it remained open.
+Both decoder branches I inspected kept the highest class score at each output location only if it strictly exceeded a floor. Both then used greedy non-maximum suppression (NMS) across classes. The validation configuration used class-aware suppression and a different overlap limit. Changing both settings together would make it hard to tell which one mattered.
 
-Here is a small replay you can inspect by hand. Every ID, score and coordinate in it is synthetic. Site p proposes a single box with class A at 0.91 and class B at 0.73. Site q proposes another A at 0.81. The two boxes are eight units wide and eight high, offset horizontally by one unit. They share 56 square units out of a union of 72. Their intersection over union is seven ninths.
+After suppression the paths split again. In one mode the display and the downstream statistics used separate score cutoffs. A box could contribute to a count while remaining invisible. For a missing label, I want the scores before selection, the candidate that suppressed it if any, and the decisions of both consumers. The surviving boxes alone couldn’t tell me how often the application lost a real target.
 
-Start with a score threshold of 0.5 and retain both labels at p. Greedy non-maximum suppression visits higher scores first. With suppression restricted to the same class, p/A removes q/A because their overlap exceeds the limit. The B candidate can survive even though it shares its entire box with p/A. The matching step assigns p/A to target g1 and p/B to g2.
+Here’s a replay with invented scores, labels and coordinates. It lets you switch off top-1 selection. Its score test **includes equality**, unlike the strict floor in the reviewed decoder. It also gives ties a deterministic order. These conventions make boundary cases easy to inspect.
 
-Now keep just the strongest label per site. The trace for p/B names p/A as the site winner. With that rule active and the cutoff still at 0.5, only g1 is matched. Change the score threshold to 0.42 and g2 is still missing. A different candidate, r/B, has exactly that score and now matches g3. The total number of matches has gone up. The particular miss we set out to diagnose is still there.
+Site p offers A at 0.91 and B at 0.73 for one box. Site q offers A at 0.81. Both boxes are eight units square, offset horizontally by one unit. Their intersection covers 56 square units and their union covers 72. Intersection over union (IoU) is 7/9.
 
-Restore the alternative labels and allow suppression across classes. The trace for p/B now says it was suppressed by p/A. The final absence looks identical, yet this time the candidate made it through the score check. An engineer looking only at the final boxes would have no way to tell which rule to change.
+Start at a score cutoff of 0.5 with all labels eligible. Class-aware NMS visits higher scores first. It suppresses a later box of the same class when IoU exceeds 0.5. So p/A removes q/A while p/B survives even with a perfect overlap with p/A. The annotations g1 and g2 have the geometry of p and q respectively, with labels A and B. Matching then assigns p/A to g1 and p/B to g2. Each reviewed target can be claimed once at IoU of at least 0.5.
 
-One more row in the exercise is deliberately awkward. A candidate in class C survives, but the corresponding target g4 has no verified class review. The program reports that uncertainty separately. Another surviving prediction in a reviewed class has no matching target. Keeping those outcomes separate makes it possible to ask for annotation work without quietly changing the denominator of the comparison.
+Turn on `--top-only`. Now p/A wins at p and g2 disappears. Lower the score cutoff to 0.42. The candidate r/B, exactly on that boundary, recovers g3. We’re back to two matches, yet g2 is still missing. No downstream threshold can reach the runner-up discarded at p.
+
+Return to the starting settings and change only `--agnostic` from off to on. Again g2 disappears. This time p/B passed the score test and p/A suppressed it. With both switches on, the first exclusion is still the choice at p.
+
+There’s a useful trap here. If each site supplies just one label, how can cross-class suppression still hurt? In a fresh copy of the fixture change only q’s label to B. Keep top-1 on. Now q/B wins its own site and matches g2 with class-aware NMS. Across classes it loses to p/A at 7/9 overlap. This is the comparison I’d run before changing an application that keeps only one class per location.
+
+Finally look at s/C and t/A. The former survives in a class without verified coverage for g4. The latter survives in a reviewed class and matches nothing. Those outcomes call for different follow-up even though neither adds a match.
 
 ## Before changing the application
 
-I would replay the combinations on the same saved hypotheses, undo each change and confirm that the original decisions return. Then I would take a separate set of reviewed sequences and count recovered targets, new misses, duplicates and false alarms. Preserving extra labels can increase work in suppression, so I would also time the larger candidate list under the intended load.
+Suppressing across classes can remove duplicate labels and spurious predictions. It can also erase a distinct object. Replay both policies at fixed IoU, then vary IoU separately. Track recovered and newly missed IDs, duplicates, unmatched predictions and processing time. On independent reviewed sequences include verified negatives and check the downstream decisions too. Restore the original policy and verify that its trace returns.
 
-For the developer who brought me the missing label, the most useful answer is often a short sentence with a candidate ID and a reason. In this example, p/B had enough score to pass. The next experiment depends on whether it ever reached the threshold check.
+At the same 0.5 score cutoff, both single-switch runs lose g2. With top-1 alone, p/B loses to p/A before suppression. With class-agnostic NMS alone, it loses to p/A during suppression. I’d show the developer those two lines before touching a threshold.
 
 ## Reproduce the example
 
-[Candidate trace](https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/08-yolo-integration-mistakes/src/trace_candidates.py)
+[Replay instructions](https://github.com/ahan-web/hardware-aware-ai-design/blob/4cf7b72df5377883df5e31dcc296ca4350706525/08-yolo-integration-mistakes/README.md)
 
-[Synthetic frame](https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/08-yolo-integration-mistakes/fixtures/candidates.json)
+[Candidate trace](https://github.com/ahan-web/hardware-aware-ai-design/blob/4cf7b72df5377883df5e31dcc296ca4350706525/08-yolo-integration-mistakes/src/trace_candidates.py)
 
-[Boundary tests](https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/08-yolo-integration-mistakes/tests/test_trace_candidates.py)
+[Synthetic frame](https://github.com/ahan-web/hardware-aware-ai-design/blob/4cf7b72df5377883df5e31dcc296ca4350706525/08-yolo-integration-mistakes/fixtures/candidates.json)
 
-[Design decision](https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/08-yolo-integration-mistakes/ADR.md)
+[Boundary tests](https://github.com/ahan-web/hardware-aware-ai-design/blob/4cf7b72df5377883df5e31dcc296ca4350706525/08-yolo-integration-mistakes/tests/test_trace_candidates.py)
+
+[Design decision](https://github.com/ahan-web/hardware-aware-ai-design/blob/4cf7b72df5377883df5e31dcc296ca4350706525/08-yolo-integration-mistakes/ADR.md)

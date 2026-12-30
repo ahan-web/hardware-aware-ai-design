@@ -74,13 +74,13 @@ The seventh exercise uses invented summaries to show how I would review the evid
 
 ## Two ways to use the series on an existing application
 
-For a missing object, start with the application review in part eight. Hold the decoded candidates fixed and change one selection rule at a time. A runner-up can disappear at its own location or lose to another class during overlap suppression. Recording the first exclusion tells you which switch to try next and which upstream evidence to request if the candidate never arrived.
+For a missing object, start with the application review in part eight. Hold the decoded candidates fixed and change one selection rule at a time. A runner-up can disappear at its own location or lose to another class during overlap suppression. Recording the first exclusion tells you which switch to try next and which upstream evidence to request if the candidate never arrived. If the input is in doubt, follow the corner marks and edge pixels in part twelve. The original box can come back even when the detector sees a different shape or orientation.
 
 For a timing problem, start with the input and output comparison in part nine. Check that both readers return the same logical bytes even when rows have padding. Then compare an unrestricted loop with the actual arrival schedules. In the example, direct access improves open throughput while the scheduled latency gets worse at the lighter load.
 
 That last result changes what I would put in a training proposal. Along with the proposed block and its initialization, I would specify the output layout, the workloads that matter and the objects whose loss would rule out the change. If the evidence points to a reader or a queue, I can fix that first. When the next training run really is warranted, I know which failure it has to address.
 
-## Explore the eleven exercises
+## Explore the twelve exercises
 
 1. [Where Did the Detection Disappear?](../01-detection-baseline/ARTICLE.md) · [Exercise folder](../01-detection-baseline/)
 2. [Did Retraining Improve Both Classes?](../02-yolo-training-audit/ARTICLE.md) · [Exercise folder](../02-yolo-training-audit/)
@@ -93,3 +93,4 @@ That last result changes what I would put in a training proposal. Along with the
 9. [Why Better Throughput Made Me Recheck Latency on the RK3588](../09-why-hardware-aware-design/ARTICLE.md) · [Exercise folder](../09-why-hardware-aware-design/)
 10. [Did Fusion Remove the Write?](../10-layout-and-fusion/ARTICLE.md) · [Exercise folder](../10-layout-and-fusion/)
 11. [From a Hot Stage to a Repeatable Design Decision](../11-profile-to-replay/ARTICLE.md) · [Exercise folder](../11-profile-to-replay/)
+12. [Can a Perfect Box Hide a Distorted Camera Input?](../12-camera-input-geometry/ARTICLE.md) · [Exercise folder](../12-camera-input-geometry/)
