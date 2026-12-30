@@ -1,5 +1,7 @@
 # Can We Reduce Attention Without Losing Small Objects?
 
+[English article](ARTICLE.md) · [한국어 아티클](ARTICLE.ko.md) · [Cover](cover.png)
+
 Which candidates merit review when quality, latency and two memory budgets all matter? This host exercise consumes **invented summaries**. It does no training, conversion, inference or timing. All values, names and limits are original teaching examples.
 
 ## Reproduce

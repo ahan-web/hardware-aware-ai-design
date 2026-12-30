@@ -1,5 +1,7 @@
 # Why Better Throughput Made Me Recheck Latency on the RK3588
 
+[English article](ARTICLE.md) · [한국어 아티클](ARTICLE.ko.md) · [Cover](cover.png)
+
 Can a faster I/O path replace the current one at a particular load? First verify the logical output bytes. Then separate the unrestricted completion rate from the time a scheduled frame waits for a detection.
 
 ## Reproduce

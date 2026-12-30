@@ -1,5 +1,7 @@
 # Which Memory Cost Did We Actually Reduce?
 
+[English article](ARTICLE.md) · [한국어 아티클](ARTICLE.ko.md) · [Cover](cover.png)
+
 How much storage is live when two tensors share a buffer? How much is allocated before its first use? Reconcile two independent synthetic tables before comparing placements.
 
 ## Reproduce

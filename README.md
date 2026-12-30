@@ -19,6 +19,21 @@ Applied cases  | 08 Trace a missing candidate | 09 Compare I/O paths
 
 The arrows show the order of investigation. Each folder has its own inputs and assumptions. You can start anywhere.
 
+## Read the series · 시리즈 읽기
+
+| No. | English article | 한국어 아티클 | Cover |
+| --- | --- | --- | --- |
+| 00 | [How Board Measurements Change the Next Training Run](00-overview/ARTICLE.md) | [보드 실측 결과가 다음 학습을 어떻게 바꾸는가](00-overview/ARTICLE.ko.md) | [PNG](00-overview/cover.png) |
+| 01 | [Where Did the Detection Disappear?](01-detection-baseline/ARTICLE.md) | [검출 결과는 어디서 사라졌을까?](01-detection-baseline/ARTICLE.ko.md) | [PNG](01-detection-baseline/cover.png) |
+| 02 | [Did Retraining Improve Both Classes?](02-yolo-training-audit/ARTICLE.md) | [재학습으로 두 클래스 모두 개선됐을까?](02-yolo-training-audit/ARTICLE.ko.md) | [PNG](02-yolo-training-audit/cover.png) |
+| 03 | [Can Identical Weights Produce Different Detections?](03-fp32-parity/ARTICLE.md) | [가중치가 같은데 검출 결과가 달라질 수 있을까?](03-fp32-parity/ARTICLE.ko.md) | [PNG](03-fp32-parity/cover.png) |
+| 04 | [Why Did INT8 Erase the Scores?](04-rknn-output-contract/ARTICLE.md) | [INT8에서 점수는 왜 사라졌을까?](04-rknn-output-contract/ARTICLE.ko.md) | [PNG](04-rknn-output-contract/cover.png) |
+| 05 | [Can 15 FPS Still Miss a Deadline?](05-frame-timeline/ARTICLE.md) | [15 FPS를 유지해도 처리 기한을 넘길 수 있을까?](05-frame-timeline/ARTICLE.ko.md) | [PNG](05-frame-timeline/cover.png) |
+| 06 | [Which Memory Cost Did We Actually Reduce?](06-memory-evidence/ARTICLE.md) | [실제로 줄어든 메모리 비용은 무엇일까?](06-memory-evidence/ARTICLE.ko.md) | [PNG](06-memory-evidence/cover.png) |
+| 07 | [Can We Reduce Attention Without Losing Small Objects?](07-attention-ablation/ARTICLE.md) | [작은 객체를 놓치지 않고 어텐션을 줄일 수 있을까?](07-attention-ablation/ARTICLE.ko.md) | [PNG](07-attention-ablation/cover.png) |
+| 08 | [Five Checks Before I Blame a YOLO Model for Missed Detections](08-yolo-integration-mistakes/ARTICLE.md) | [미검출이 YOLO 모델 탓이라고 판단하기 전에 확인하는 다섯 가지](08-yolo-integration-mistakes/ARTICLE.ko.md) | [PNG](08-yolo-integration-mistakes/cover.png) |
+| 09 | [Why Better Throughput Made Me Recheck Latency on the RK3588](09-why-hardware-aware-design/ARTICLE.md) | [RK3588에서 처리량이 늘자 지연 시간을 다시 확인한 이유](09-why-hardware-aware-design/ARTICLE.ko.md) | [PNG](09-why-hardware-aware-design/cover.png) |
+
 ## Try one decision
 
 Use Python 3.10 or later and the standard library. From the repository root, run this example in a POSIX shell.

@@ -1,5 +1,7 @@
 # Where Did the Detection Disappear?
 
+[English article](ARTICLE.md) · [한국어 아티클](ARTICLE.ko.md) · [Cover](cover.png)
+
 Can a high score vanish before suppression? Follow one synthetic frame from BGR bytes to a class-specific error table. Run in this directory on a CPU with Python 3.10+ and its standard library. Nothing is downloaded or written.
 
 ## Replay

@@ -1,5 +1,7 @@
 # Why Did INT8 Erase the Scores?
 
+[English article](ARTICLE.md) · [한국어 아티클](ARTICLE.ko.md) · [Cover](cover.png)
+
 Can a detector lose every positive score while keeping every box coordinate? Compare raw codes, metadata and threshold decisions against the same independent floating reference.
 
 ## Reproduce

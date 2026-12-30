@@ -1,5 +1,7 @@
 # Did Retraining Improve Both Classes?
 
+[English article](ARTICLE.md) · [한국어 아티클](ARTICLE.ko.md) · [Cover](cover.png)
+
 What changes when two training tiles move from B to A? Run this independent CPU exercise from this directory with Python 3.10+ and the standard library. The recorded run used Python 3.12.3. There are no downloads or output files. This is a fixed-window logistic regression proxy for a training audit. No YOLO model, camera data or accelerator is involved.
 
 ## Reproduce

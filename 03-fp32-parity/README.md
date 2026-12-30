@@ -1,5 +1,7 @@
 # Can Identical Weights Produce Different Detections?
 
+[English article](ARTICLE.md) · [한국어 아티클](ARTICLE.ko.md) · [Cover](cover.png)
+
 Does restoring the same learned arrays preserve the decisions? Run this synthetic graph from this directory on a CPU with Python 3.10+ and the standard library. No model files, conversion tools or device are required.
 
 ## Reproduce

@@ -1,5 +1,7 @@
 # Can 15 FPS Still Miss a Deadline?
 
+[English article](ARTICLE.md) · [한국어 아티클](ARTICLE.ko.md) · [Cover](cover.png)
+
 Count completions in a window, then follow each scheduled ID until it finishes. The two populations can differ even when their sizes agree.
 
 ## Reproduce

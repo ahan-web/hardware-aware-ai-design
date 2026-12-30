@@ -1,5 +1,7 @@
 # Five Checks Before I Blame a YOLO Model for Missed Detections
 
+[English article](ARTICLE.md) · [한국어 아티클](ARTICLE.ko.md) · [Cover](cover.png)
+
 Which rule first discarded a particular candidate? After checking label coverage, the exported graph, pixel transforms and inference outputs, hold those outputs fixed. This exercise isolates the fifth check, postprocessing. Every coordinate, label, ID and score in `fixtures/candidates.json` was invented for this one frame.
 
 ## Reproduce
