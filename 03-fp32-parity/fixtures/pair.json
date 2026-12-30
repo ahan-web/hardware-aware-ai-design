@@ -1,0 +1,12 @@
+{
+  "score_atol": 0.000001, "box_atol": 0.00001,
+  "threshold": 0.7, "nms_iou": 0.5,
+  "scale": 2, "pad": [0,2],
+  "inputs": [
+    {"box":[2,4,10,12], "features":[[0,0,0.7500000596046448],[0,0,0.2]]},
+    {"box":[3,4,11,12], "features":[[4,-4,0.7500001192092896],[0,0,0.3]]},
+    {"box":[14,4,18,8], "features":[[0,0,0.1],[0,0,0.9]]}
+  ],
+  "reference": {"weights":[1,1,1], "activation":"Identity"},
+  "candidate": {"weights":[1,1,1], "activation":"Identity"}
+}
