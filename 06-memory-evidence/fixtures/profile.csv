@@ -1,0 +1,5 @@
+tensor,created,last_use,allocation,bytes,source
+input,0,3,A,320,synthetic_graph
+view,1,3,A,160,synthetic_graph
+bridge,2,5,B,256,synthetic_graph
+tail,4,6,C,352,synthetic_graph
