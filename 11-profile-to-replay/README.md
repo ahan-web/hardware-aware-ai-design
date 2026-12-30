@@ -2,6 +2,8 @@
 
 [English article](ARTICLE.md) · [한국어 아티클](ARTICLE.ko.md) · [Decision](ADR.md) · [Series](../README.md)
 
+The article follows a design from the hardware baseline through architecture choices, training, conversion and final verification. The exercise and [decision record](ADR.md) cover one step in that process. They screen a proposed reader change that should preserve integer outputs. The convolution comparison in the article is a separate calculation.
+
 Run from this directory with Python 3.10+ and the standard library.
 
 ```sh
