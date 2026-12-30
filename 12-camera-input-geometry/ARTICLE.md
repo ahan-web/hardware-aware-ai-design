@@ -24,7 +24,7 @@ The fixture is a grayscale image 24 pixels wide and 12 high. Read the corners ac
 
 Flip the image left to right. The upper left mark moves to the upper right. Flip it top to bottom instead and the mark moves to the lower left. Turn the image through 180 degrees and it moves to the lower right. The program prints the four values in reverse order for that last case.
 
-Now look only at the square. It sits halfway down the frame, so a horizontal reflection puts its box in exactly the same place as a half-turn. A vertical reflection leaves its box where it started. If I had built my regression test around the box alone, I could have approved the wrong camera correction.
+Now look only at the square. It sits halfway down the frame, so a left-right flip puts its box in exactly the same place as a half-turn. A top-bottom flip leaves its box where it started. If I had built my regression test around the box alone, I could have approved the wrong camera correction.
 
 The exercise simulates a camera mounted upside down. The capture buffer starts with the marks in the order 160, 120, 80, 40. Give the preview a half-turn after the paths split. Its marks now read 40, 80, 120, 160. The source feeding the model still starts at 160. The program also compares the two padded input arrays. They differ even though the preview passes the visual check.
 

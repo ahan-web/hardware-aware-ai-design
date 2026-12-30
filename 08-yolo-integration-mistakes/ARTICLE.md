@@ -54,7 +54,7 @@ In two experiments I traced similarly low scores to different points in the pipe
 
 In a separate RKNPU experiment, the first intermediate difference from a host calculation appeared early. Feeding intermediate device values into the reference tail still produced a strong score. Farther along the classification branch, many activation outputs had settled on the same value. Replacing those values in a replay brought the score back. Restoring them made it collapse again.
 
-That intervention concerned one input. A separate run moved part of the calculation to the CPU and recovered some average precision on the diagnostic collection, at a processing cost. I’d classify this as an inference investigation. The reason for the repeated value inside the device remained unresolved. A successful conversion alone could never have answered that question.
+That intervention concerned one input. A separate run moved part of the calculation to the CPU and recovered some average precision on the diagnostic collection, at a processing cost. I’d classify this as an inference investigation. The reason for the repeated value inside the device remained unresolved. A successful conversion alone could never have answered that question. The public exercise below reproduces candidate filtering. It doesn’t include the inputs or model for the device experiment.
 
 ## 5. Which rule discarded the candidate?
 
@@ -74,7 +74,7 @@ Return to the starting settings and change only `--agnostic` from off to on. Aga
 
 There’s a useful trap here. If each site supplies just one label, how can cross-class suppression still hurt? In a fresh copy of the fixture change only q’s label to B. Keep top-1 on. Now q/B wins its own site and matches g2 with class-aware NMS. Across classes it loses to p/A at 7/9 overlap. This is the comparison I’d run before changing an application that keeps only one class per location.
 
-Finally look at s/C and t/A. The former survives in a class without verified coverage for g4. The latter survives in a reviewed class and matches nothing. Those outcomes call for different follow-up even though neither adds a match.
+Finally look at s/C and t/A. The former survives, but class C, which includes g4, is outside the fixture’s review scope. The latter survives in a reviewed class and matches nothing. Those outcomes call for different follow-up even though neither adds a match.
 
 ## Before changing the application
 
