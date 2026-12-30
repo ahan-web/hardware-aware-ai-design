@@ -1,0 +1,22 @@
+{
+  "common": {
+    "input": "tiles-f", "stack": "toy-blue", "head": "grid",
+    "calibration": "tiles-c", "decode": "fixed", "order": "deck-h"
+  },
+  "training": {"policy": "plain", "epoch": 7, "updates": 84},
+  "loads": {
+    "slow": {"fps": 8, "max_p95_ms": 68},
+    "busy": {"fps": 17, "max_p95_ms": 77}
+  },
+  "repeats": 2,
+  "limits": {"ap_loss": 2, "small_loss": 3, "unique_mib": 48, "context_mib": 12},
+  "variants": {
+    "anchor": {"initial": "seed-base", "inherited": ["stem","mix","tail"], "adjacent": [], "new": []},
+    "control": {"initial": "seed-base", "inherited": ["stem","mix","tail"], "adjacent": [], "new": []},
+    "narrow": {"initial": "seed-thin", "inherited": ["stem"], "adjacent": ["mix","tail"], "new": []},
+    "omit": {"initial": "seed-cut", "inherited": ["stem"], "adjacent": ["tail"], "new": []},
+    "local": {"initial": "seed-near", "inherited": ["stem"], "adjacent": ["tail"], "new": ["filter"]},
+    "early": {"initial": "seed-thin", "inherited": ["stem"], "adjacent": ["mix","tail"], "new": []},
+    "partial": {"initial": "seed-near", "inherited": ["stem"], "adjacent": ["tail"], "new": ["filter"]}
+  }
+}
