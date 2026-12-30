@@ -80,12 +80,12 @@ The result that stayed with me was the extra wait on the lighter schedule. It ga
 
 ## Reproduce the example
 
-[Path comparison](https://github.com/ahan-web/rk3588-hardware-aware-detection/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/09-why-hardware-aware-design/src/compare_paths.py)
+[Path comparison](https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/09-why-hardware-aware-design/src/compare_paths.py)
 
-[Padded buffers](https://github.com/ahan-web/rk3588-hardware-aware-detection/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/09-why-hardware-aware-design/fixtures/output.json)
+[Padded buffers](https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/09-why-hardware-aware-design/fixtures/output.json)
 
-[Paired runs](https://github.com/ahan-web/rk3588-hardware-aware-detection/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/09-why-hardware-aware-design/fixtures/runs.json)
+[Paired runs](https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/09-why-hardware-aware-design/fixtures/runs.json)
 
-[Reader and timing tests](https://github.com/ahan-web/rk3588-hardware-aware-detection/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/09-why-hardware-aware-design/tests/test_compare_paths.py)
+[Reader and timing tests](https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/09-why-hardware-aware-design/tests/test_compare_paths.py)
 
-[Design decision](https://github.com/ahan-web/rk3588-hardware-aware-detection/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/09-why-hardware-aware-design/ADR.md)
+[Design decision](https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/09-why-hardware-aware-design/ADR.md)

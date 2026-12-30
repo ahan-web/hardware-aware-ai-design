@@ -74,12 +74,12 @@ RK3588에서 YOLO를 실행할 때의 메모리 배치를 살펴본 뒤 이 예�
 
 ## 실습 재현하기
 
-[파이썬 소스 코드](https://github.com/ahan-web/rk3588-hardware-aware-detection/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/06-memory-evidence/src/tensor_lifetime.py)
+[파이썬 소스 코드](https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/06-memory-evidence/src/tensor_lifetime.py)
 
-[테스트](https://github.com/ahan-web/rk3588-hardware-aware-detection/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/06-memory-evidence/tests/test_lifetime.py)
+[테스트](https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/06-memory-evidence/tests/test_lifetime.py)
 
-[설계 결정 기록](https://github.com/ahan-web/rk3588-hardware-aware-detection/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/06-memory-evidence/ADR.md)
+[설계 결정 기록](https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/06-memory-evidence/ADR.md)
 
-[합성 입력](https://github.com/ahan-web/rk3588-hardware-aware-detection/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/06-memory-evidence/fixtures/profile.csv)
+[합성 입력](https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/06-memory-evidence/fixtures/profile.csv)
 
-[할당 기록](https://github.com/ahan-web/rk3588-hardware-aware-detection/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/06-memory-evidence/fixtures/allocations.csv)
+[할당 기록](https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/06-memory-evidence/fixtures/allocations.csv)

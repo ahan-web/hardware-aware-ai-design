@@ -78,10 +78,10 @@ ID 0에서 보드가 기록한 화면 표시 시각은 106밀리초입니다. �
 
 ## 실습 재현하기
 
-[파이썬 소스 코드](https://github.com/ahan-web/rk3588-hardware-aware-detection/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/05-frame-timeline/src/frame_timeline.py)
+[파이썬 소스 코드](https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/05-frame-timeline/src/frame_timeline.py)
 
-[테스트](https://github.com/ahan-web/rk3588-hardware-aware-detection/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/05-frame-timeline/tests/test_timeline.py)
+[테스트](https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/05-frame-timeline/tests/test_timeline.py)
 
-[설계 결정 기록](https://github.com/ahan-web/rk3588-hardware-aware-detection/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/05-frame-timeline/ADR.md)
+[설계 결정 기록](https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/05-frame-timeline/ADR.md)
 
-[합성 입력](https://github.com/ahan-web/rk3588-hardware-aware-detection/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/05-frame-timeline/fixtures/timeline.json)
+[합성 입력](https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/05-frame-timeline/fixtures/timeline.json)

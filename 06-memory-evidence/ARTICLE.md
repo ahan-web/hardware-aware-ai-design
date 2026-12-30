@@ -74,12 +74,12 @@ When I review a proposed memory saving now, I ask for the step where it occurs a
 
 ## Reproduce the example
 
-[Python source](https://github.com/ahan-web/rk3588-hardware-aware-detection/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/06-memory-evidence/src/tensor_lifetime.py)
+[Python source](https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/06-memory-evidence/src/tensor_lifetime.py)
 
-[Tests](https://github.com/ahan-web/rk3588-hardware-aware-detection/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/06-memory-evidence/tests/test_lifetime.py)
+[Tests](https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/06-memory-evidence/tests/test_lifetime.py)
 
-[Decision record](https://github.com/ahan-web/rk3588-hardware-aware-detection/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/06-memory-evidence/ADR.md)
+[Decision record](https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/06-memory-evidence/ADR.md)
 
-[Synthetic input](https://github.com/ahan-web/rk3588-hardware-aware-detection/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/06-memory-evidence/fixtures/profile.csv)
+[Synthetic input](https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/06-memory-evidence/fixtures/profile.csv)
 
-[Allocation records](https://github.com/ahan-web/rk3588-hardware-aware-detection/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/06-memory-evidence/fixtures/allocations.csv)
+[Allocation records](https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/06-memory-evidence/fixtures/allocations.csv)

@@ -78,10 +78,10 @@
 
 ## 실습 재현하기
 
-[후보 추적 코드](https://github.com/ahan-web/rk3588-hardware-aware-detection/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/08-yolo-integration-mistakes/src/trace_candidates.py)
+[후보 추적 코드](https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/08-yolo-integration-mistakes/src/trace_candidates.py)
 
-[합성 프레임](https://github.com/ahan-web/rk3588-hardware-aware-detection/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/08-yolo-integration-mistakes/fixtures/candidates.json)
+[합성 프레임](https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/08-yolo-integration-mistakes/fixtures/candidates.json)
 
-[경계 조건 테스트](https://github.com/ahan-web/rk3588-hardware-aware-detection/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/08-yolo-integration-mistakes/tests/test_trace_candidates.py)
+[경계 조건 테스트](https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/08-yolo-integration-mistakes/tests/test_trace_candidates.py)
 
-[설계 결정 기록](https://github.com/ahan-web/rk3588-hardware-aware-detection/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/08-yolo-integration-mistakes/ADR.md)
+[설계 결정 기록](https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/08-yolo-integration-mistakes/ADR.md)

@@ -82,10 +82,10 @@ CPU 스크립트는 특정 연산 지점에서 반올림이 미치는 영향을 
 
 ## 실습 재현하기
 
-https://github.com/ahan-web/rk3588-hardware-aware-detection/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/03-fp32-parity/src/check_parity.py
+https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/03-fp32-parity/src/check_parity.py
 
-https://github.com/ahan-web/rk3588-hardware-aware-detection/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/03-fp32-parity/fixtures/pair.json
+https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/03-fp32-parity/fixtures/pair.json
 
-https://github.com/ahan-web/rk3588-hardware-aware-detection/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/03-fp32-parity/tests/test_parity.py
+https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/03-fp32-parity/tests/test_parity.py
 
-https://github.com/ahan-web/rk3588-hardware-aware-detection/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/03-fp32-parity/ADR.md
+https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/03-fp32-parity/ADR.md

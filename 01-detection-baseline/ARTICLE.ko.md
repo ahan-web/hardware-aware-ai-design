@@ -74,10 +74,10 @@ RK3588 시스템에서 진단용 표본을 수집한다면 프레임 식별자�
 
 ## 실습 재현하기
 
-https://github.com/ahan-web/rk3588-hardware-aware-detection/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/01-detection-baseline/src/replay_boxes.py
+https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/01-detection-baseline/src/replay_boxes.py
 
-https://github.com/ahan-web/rk3588-hardware-aware-detection/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/01-detection-baseline/fixtures/frame.json
+https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/01-detection-baseline/fixtures/frame.json
 
-https://github.com/ahan-web/rk3588-hardware-aware-detection/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/01-detection-baseline/tests/test_replay.py
+https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/01-detection-baseline/tests/test_replay.py
 
-https://github.com/ahan-web/rk3588-hardware-aware-detection/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/01-detection-baseline/ADR.md
+https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/01-detection-baseline/ADR.md

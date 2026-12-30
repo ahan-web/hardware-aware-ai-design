@@ -80,12 +80,12 @@ steady 일정에서 밀집 배열을 읽을 때의 백분위수는 51밀리초�
 
 ## 실습 재현하기
 
-[경로 비교 코드](https://github.com/ahan-web/rk3588-hardware-aware-detection/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/09-why-hardware-aware-design/src/compare_paths.py)
+[경로 비교 코드](https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/09-why-hardware-aware-design/src/compare_paths.py)
 
-[패딩이 있는 버퍼](https://github.com/ahan-web/rk3588-hardware-aware-detection/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/09-why-hardware-aware-design/fixtures/output.json)
+[패딩이 있는 버퍼](https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/09-why-hardware-aware-design/fixtures/output.json)
 
-[짝지은 실행 기록](https://github.com/ahan-web/rk3588-hardware-aware-detection/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/09-why-hardware-aware-design/fixtures/runs.json)
+[짝지은 실행 기록](https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/09-why-hardware-aware-design/fixtures/runs.json)
 
-[출력 읽기와 시간 측정 테스트](https://github.com/ahan-web/rk3588-hardware-aware-detection/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/09-why-hardware-aware-design/tests/test_compare_paths.py)
+[출력 읽기와 시간 측정 테스트](https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/09-why-hardware-aware-design/tests/test_compare_paths.py)
 
-[설계 결정 기록](https://github.com/ahan-web/rk3588-hardware-aware-detection/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/09-why-hardware-aware-design/ADR.md)
+[설계 결정 기록](https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/09-why-hardware-aware-design/ADR.md)

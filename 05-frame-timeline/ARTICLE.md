@@ -78,10 +78,10 @@ My first request when someone brings a promising frame rate is a short stretch o
 
 ## Reproduce the example
 
-[Python source](https://github.com/ahan-web/rk3588-hardware-aware-detection/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/05-frame-timeline/src/frame_timeline.py)
+[Python source](https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/05-frame-timeline/src/frame_timeline.py)
 
-[Tests](https://github.com/ahan-web/rk3588-hardware-aware-detection/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/05-frame-timeline/tests/test_timeline.py)
+[Tests](https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/05-frame-timeline/tests/test_timeline.py)
 
-[Decision record](https://github.com/ahan-web/rk3588-hardware-aware-detection/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/05-frame-timeline/ADR.md)
+[Decision record](https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/05-frame-timeline/ADR.md)
 
-[Synthetic input](https://github.com/ahan-web/rk3588-hardware-aware-detection/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/05-frame-timeline/fixtures/timeline.json)
+[Synthetic input](https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/05-frame-timeline/fixtures/timeline.json)

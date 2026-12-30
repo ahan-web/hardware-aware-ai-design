@@ -82,10 +82,10 @@ Once the saved structure and the floating-point decisions have a defensible refe
 
 ## Reproduce the exercise
 
-https://github.com/ahan-web/rk3588-hardware-aware-detection/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/03-fp32-parity/src/check_parity.py
+https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/03-fp32-parity/src/check_parity.py
 
-https://github.com/ahan-web/rk3588-hardware-aware-detection/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/03-fp32-parity/fixtures/pair.json
+https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/03-fp32-parity/fixtures/pair.json
 
-https://github.com/ahan-web/rk3588-hardware-aware-detection/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/03-fp32-parity/tests/test_parity.py
+https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/03-fp32-parity/tests/test_parity.py
 
-https://github.com/ahan-web/rk3588-hardware-aware-detection/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/03-fp32-parity/ADR.md
+https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/03-fp32-parity/ADR.md

@@ -80,10 +80,10 @@ RK3588에 배포한 모델의 성능을 측정하기 전에는 동일한 입력�
 
 ## 실습 재현하기
 
-https://github.com/ahan-web/rk3588-hardware-aware-detection/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/02-yolo-training-audit/src/paired_eval.py
+https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/02-yolo-training-audit/src/paired_eval.py
 
-https://github.com/ahan-web/rk3588-hardware-aware-detection/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/02-yolo-training-audit/src/check_split.py
+https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/02-yolo-training-audit/src/check_split.py
 
-https://github.com/ahan-web/rk3588-hardware-aware-detection/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/02-yolo-training-audit/tests/test_audit.py
+https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/02-yolo-training-audit/tests/test_audit.py
 
-https://github.com/ahan-web/rk3588-hardware-aware-detection/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/02-yolo-training-audit/ADR.md
+https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/02-yolo-training-audit/ADR.md

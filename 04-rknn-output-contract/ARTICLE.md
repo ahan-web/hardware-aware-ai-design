@@ -72,10 +72,10 @@ The host exercise stops at the score boundary. Its value is that the next person
 
 ## Reproduce the example
 
-[Python source](https://github.com/ahan-web/rk3588-hardware-aware-detection/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/04-rknn-output-contract/src/inspect_outputs.py)
+[Python source](https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/04-rknn-output-contract/src/inspect_outputs.py)
 
-[Tests](https://github.com/ahan-web/rk3588-hardware-aware-detection/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/04-rknn-output-contract/tests/test_outputs.py)
+[Tests](https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/04-rknn-output-contract/tests/test_outputs.py)
 
-[Decision record](https://github.com/ahan-web/rk3588-hardware-aware-detection/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/04-rknn-output-contract/ADR.md)
+[Decision record](https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/04-rknn-output-contract/ADR.md)
 
-[Synthetic input](https://github.com/ahan-web/rk3588-hardware-aware-detection/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/04-rknn-output-contract/fixtures/outputs.json)
+[Synthetic input](https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/04-rknn-output-contract/fixtures/outputs.json)

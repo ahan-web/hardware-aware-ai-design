@@ -72,10 +72,10 @@ Finally I would repeat the scheduled tests and account for missed work, queues t
 
 ## Reproduce the example
 
-[Comparison script](https://github.com/ahan-web/rk3588-hardware-aware-detection/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/07-attention-ablation/src/compare_variants.py)
+[Comparison script](https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/07-attention-ablation/src/compare_variants.py)
 
-[Registered variants and budgets](https://github.com/ahan-web/rk3588-hardware-aware-detection/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/07-attention-ablation/variants.yaml)
+[Registered variants and budgets](https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/07-attention-ablation/variants.yaml)
 
-[Decision tests](https://github.com/ahan-web/rk3588-hardware-aware-detection/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/07-attention-ablation/tests/test_compare_variants.py)
+[Decision tests](https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/07-attention-ablation/tests/test_compare_variants.py)
 
-[Design decision](https://github.com/ahan-web/rk3588-hardware-aware-detection/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/07-attention-ablation/ADR.md)
+[Design decision](https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/07-attention-ablation/ADR.md)

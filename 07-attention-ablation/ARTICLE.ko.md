@@ -72,10 +72,10 @@
 
 ## 실습 재현하기
 
-[비교 스크립트](https://github.com/ahan-web/rk3588-hardware-aware-detection/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/07-attention-ablation/src/compare_variants.py)
+[비교 스크립트](https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/07-attention-ablation/src/compare_variants.py)
 
-[등록한 변형 모델과 자원 한도](https://github.com/ahan-web/rk3588-hardware-aware-detection/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/07-attention-ablation/variants.yaml)
+[등록한 변형 모델과 자원 한도](https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/07-attention-ablation/variants.yaml)
 
-[판정 로직 테스트](https://github.com/ahan-web/rk3588-hardware-aware-detection/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/07-attention-ablation/tests/test_compare_variants.py)
+[판정 로직 테스트](https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/07-attention-ablation/tests/test_compare_variants.py)
 
-[설계 결정 기록](https://github.com/ahan-web/rk3588-hardware-aware-detection/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/07-attention-ablation/ADR.md)
+[설계 결정 기록](https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/07-attention-ablation/ADR.md)

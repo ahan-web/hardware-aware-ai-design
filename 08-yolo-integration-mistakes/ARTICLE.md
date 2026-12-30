@@ -78,10 +78,10 @@ For the developer who brought me the missing label, the most useful answer is of
 
 ## Reproduce the example
 
-[Candidate trace](https://github.com/ahan-web/rk3588-hardware-aware-detection/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/08-yolo-integration-mistakes/src/trace_candidates.py)
+[Candidate trace](https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/08-yolo-integration-mistakes/src/trace_candidates.py)
 
-[Synthetic frame](https://github.com/ahan-web/rk3588-hardware-aware-detection/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/08-yolo-integration-mistakes/fixtures/candidates.json)
+[Synthetic frame](https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/08-yolo-integration-mistakes/fixtures/candidates.json)
 
-[Boundary tests](https://github.com/ahan-web/rk3588-hardware-aware-detection/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/08-yolo-integration-mistakes/tests/test_trace_candidates.py)
+[Boundary tests](https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/08-yolo-integration-mistakes/tests/test_trace_candidates.py)
 
-[Design decision](https://github.com/ahan-web/rk3588-hardware-aware-detection/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/08-yolo-integration-mistakes/ADR.md)
+[Design decision](https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/08-yolo-integration-mistakes/ADR.md)
