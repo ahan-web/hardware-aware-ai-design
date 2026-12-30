@@ -24,7 +24,11 @@ For a positive input around one, the sigmoid multiplier is still appreciably bel
 
 ## Give the correction its own history
 
-The useful correction was to inspect the saved modules and their attributes, restore the intended operation and keep the resulting export separate from the earlier reconstruction. I would keep the old export available for diagnosis. It gives a concrete way to reproduce the discrepancy if the same reconstruction path appears again.
+The first reconstruction had passed its own check. Every saved array loaded, the parameter count was right and the exported scores agreed with the network they came from to within rounding. Both sides of that check came from the rebuilt network. They shared the extra SiLU, so the comparison had no way to report it.
+
+The mismatch appeared against an export made directly from the saved model. The weights still matched, while the scores and coordinates did not. Printing the stored modules pointed to the Identity. We then bypassed that one activation in the reconstructed graph and left everything else alone. On the inputs we tried, the raw outputs became identical.
+
+That result changed the work already under way. We stopped a conversion based on the old graph, set its results aside for diagnosis and repeated the evaluation from the export of the saved model. The learned arrays alone cannot tell the two exports apart, so each keeps its own history. The old one still lets us reproduce the discrepancy.
 
 In the subsequent comparison, the corrected floating-point export and the unfused EMA reference showed some numerical differences on the inputs examined. The ordered suppression results, classes and operating selections agreed for that comparison. A separate comparison from another run showed small differences in the raw values and changes in selection. I could only credit agreement to the particular pair and inputs that had passed.
 
@@ -49,6 +53,8 @@ The first fault changes the candidate graph to SiLU. Proposal two has a winning 
 The order stays intact. The same two indices still survive suppression, yet the final operating list is empty. A comparison that stopped at the suppression indices would miss the symptom a person watching the application would notice immediately.
 
 There is a complementary test in the suite. Set every input feature to zero and repeat the activation substitution. Identity returns zero and SiLU returns zero. Every numerical check on that batch can pass. The structural comparison still reports the substitution. This is why even a carefully chosen sample of outputs gives me only part of the evidence I need.
+
+Another test repeats the check that had misled us. It puts the rebuilt SiLU graph on both sides, and the comparison reports no failures. Put the saved Identity graph back as the reference and the activation mismatch appears. The first check had done its arithmetic correctly against the wrong reference.
 
 ## Make the arithmetic visible
 
@@ -86,6 +92,6 @@ https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313
 
 https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/03-fp32-parity/fixtures/pair.json
 
-https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/03-fp32-parity/tests/test_parity.py
+https://github.com/ahan-web/hardware-aware-ai-design/blob/4f2c75ce8a77906ee18928dec66b19ccb139d130/03-fp32-parity/tests/test_parity.py
 
-https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/03-fp32-parity/ADR.md
+https://github.com/ahan-web/hardware-aware-ai-design/blob/4f2c75ce8a77906ee18928dec66b19ccb139d130/03-fp32-parity/ADR.md

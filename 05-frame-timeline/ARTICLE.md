@@ -48,6 +48,8 @@ The base trace completes fifteen frames in each second. Change the finish of ID 
 
 The first second has fourteen completions. The second has sixteen. The average is still fifteen. A service requirement of fifteen completions in every aligned second fails in this case. A requirement covering the full window alone would pass. I want that choice written down before a run because the same event list can support either result.
 
+The choice mattered in a longer device run. Two preprocessing paths completed every selected frame, and their average rates were nearly the same. One fell short in many individual seconds while the other never did. The live scenes were not matched, so we cannot attribute the difference to preprocessing alone. An earlier test showed how sensitive an exact count can be. One run processed every planned frame and still failed a rule requiring the same count in every second because a few completions crossed a boundary.
+
 There is another way to fail while keeping both second counters green. In the waiting case I delay the fetch of ID 7 and keep the subsequent processing intervals intact. Its reservation is at 466 milliseconds and its fetch is at 576. Postprocessing finishes at 652. That is 186 milliseconds from reservation, with the same 76 milliseconds of work and waiting after fetch as before.
 
 Both completions around that delay can arrive out of reservation order. This is why I join by ID. A program that pairs the first reservation with the first completion, the second with the second, and so on can spread one frame's delay across unrelated frames. It might even produce a distribution that looks more reassuring than the original.

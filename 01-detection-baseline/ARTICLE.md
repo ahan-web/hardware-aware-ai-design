@@ -68,7 +68,7 @@ These counts describe one operating point. Average precision asks how precision 
 
 For a diagnostic sample on an RK3588 system I would start with frame identity, capture time, row layout, the actual resize dimensions and the offsets used by the inverse. I would join those records to proposal indices, scores and the first reason each candidate disappeared. A reviewer could then pick a missed truth and work backward to the last stage where a plausible match existed.
 
-I would also replay the existing policy first and check that its output matches the application. Otherwise a difference in tie handling or padding could make the alternative look responsible for a change that happened in the replay itself. Only then would I count recovered truths, new conflicts and extra work on separately reviewed scenes.
+I would also replay the existing policy first and check that its output matches the application. Otherwise a difference in tie handling or padding could make the alternative look responsible for a change that happened in the replay itself. In a separate evaluation, tied candidates came out in a different order in some images depending on whether the operating threshold was applied before or after sorting. We fixed the filter ahead of the sort and collected the results again. Only then would I count recovered truths, new conflicts and extra work on separately reviewed scenes.
 
 The synthetic frame gives me a reason to collect that evidence. It leaves the real frequency of lost small objects open. Before spending another training run on this particular symptom, I would want to know how often the model had already supplied the score we needed.
 

@@ -52,13 +52,15 @@ A duplicate record presents a different problem. If A appears twice as an indepe
 
 On a device I would repeat the transition between disabled and enabled configurations, check actual occupancy during execution and verify release afterwards. I would also compare the outputs on the same input. An apparent speedup deserves little confidence if the execution path silently skipped work or if the previous run left storage occupied.
 
+An early device trial failed the output comparison. Duplicating an execution context reduced the reported buffers, and the outputs were wrong. We left it out of the results and shared the weights explicitly instead. The outputs were then compared again with several contexts running at once.
+
 ## Ask two placement questions
 
 The first comparison I want is between fast memory disabled and an ordinary early placement. That measures the effect of enabling the feature with a specific policy. The second comparison holds the amount of fast storage fixed and changes what occupies it. That isolates the placement question much better than comparing a carefully chosen layout directly with the disabled case.
 
 In the exercise the early case assigns A to fast storage. The late case assigns C. Each block occupies 384 bytes and the overall allocation peak stays at 1024. Their residence intervals differ. The fixture makes no claim that the later block gets more reuse. You would need access information to choose a reuse policy, and the table contains only lifetimes and capacities.
 
-In the earlier hardware investigation, the comparison went further. A reuse-oriented placement was checked against an early placement at equal capacity, with mappings and outputs examined. The timing comparison did not establish an additional throughput benefit from giving priority to reuse. That left the simpler placement useful as a control for the next experiment.
+In the earlier hardware investigation, the comparison went further. A reuse-oriented placement was checked against an early placement at equal capacity, with mappings and outputs examined. The timing comparison did not establish an additional throughput benefit from giving priority to reuse. A static count of later consumers showed only a modest difference between the two placements, because the early region already held heavily reused data. The count cannot explain the timing. It does show that the two policies were closer on this measure than their names suggest. The simpler placement stayed useful as a control for the next experiment.
 
 There are several ways the original intuition could fail. A frequently referenced tensor might already be served by a cache. Its accesses might overlap computation that determines the finish time. Moving it could displace something less frequently read whose access sits directly on the critical path. These are hypotheses I would use to choose the next measurements. The placement result alone cannot tell them apart.
 

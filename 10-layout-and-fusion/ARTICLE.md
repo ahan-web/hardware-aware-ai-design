@@ -66,6 +66,8 @@ Compare the original region and the proposed region with the same input values, 
 
 For timing, separate a diagnostic run that exposes intermediate values from a run that keeps the ordinary output interface. Asking for an extra output can itself require the implementation to preserve a value. If adding that output changes the plan, record the difference and keep the diagnostic timing out of the ordinary comparison.
 
+A separate device trial shows why a few entries in a profile are only a starting point. Distributing one projection across several branches brought the time listed for Add, Split and Concat under our target. The compiled plan also gained convolutions with additions folded into them, and its reported internal buffer grew. The total time in the profile did not improve. We dropped the rewrite.
+
 Then measure the full path under the intended arrival pattern. The ninth exercise asks how an application should read an existing output. Here the question sits earlier in the graph. Has either side of the internal boundary changed its work, and does that change still matter by the time a decision reaches the application?
 
 ## What would change the memory budget?

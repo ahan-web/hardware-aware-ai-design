@@ -58,13 +58,15 @@ Suppose the metadata agrees, the returned type is correct and the score branch h
 
 I would start at a point where the same mathematical quantity is still available on both paths. A probability after a sigmoid and a logit before it can have completely different distributions even in a correct implementation. Layout, channel order and any quantization parameters have to agree with the comparison being made. I want to be able to point to one location and explain exactly what both numbers mean.
 
-In the separate device investigation, intermediate comparisons helped narrow the search. A diagnostic path moved selected work to the CPU and scores recovered for the input under inspection. That result gave a reason to investigate execution around the changed boundary. It left several explanations open. Moving work can also change the partition, intermediate precision and where buffers are materialized.
+In the separate device investigation, the earliest difference did not explain the missing scores. On the input we examined, one channel near the start of the network was consistently offset from the host calculation. We substituted that channel alone into the reference path. The scores survived, so we ruled it out as a sufficient cause and moved the comparison toward the classification branch.
+
+In one comparison, matching results told us little about whether the decoder was correct. For that output format, our decoder matched the reference decoder on every frame we checked, but both had returned no detections. A later diagnostic build moved selected work to the CPU and scores recovered for the input under inspection. That gave us a reason to investigate execution around the changed boundary. It left several explanations open. Moving work can also change the partition, intermediate precision and where buffers are materialized.
 
 The next comparison I would ask for is a replay with the smallest practical change around that boundary. Check the values entering it, then the values leaving it, and compare the resulting scores with the reference decoder on identical frames. If an earlier tensor already differs, move the comparison upstream. The first visible discrepancy bounds the search only as tightly as the available observation points allow.
 
 ## Decide what earns a deployment change
 
-A packed output is convenient for application code. Separate branches give each quantity more room at the cost of extra checks and assembly. A CPU tail can make intermediate results easier to inspect while adding work to a busy part of the application. I would keep all three options open until the tradeoffs are measured together.
+A packed output is convenient for application code. Separate branches can give each quantity its own scale at the cost of extra checks and assembly. A CPU tail can make intermediate results easier to inspect while adding work to a busy part of the application. In our device investigation, a CPU split brought back some accuracy but fell well short of the required frame rate. We kept it as a diagnostic build. For a new design I would still compare all three options with the same measurements.
 
 For a deployment decision I want paired detections on reviewed inputs, average precision by class, changes at the operating threshold and CPU time through the end of decoding. I also want the frames where those summaries disagree. A recovered score can still lose a competition at the same location or disappear during overlap suppression. Following it into the final list is the last part of the diagnosis.
 

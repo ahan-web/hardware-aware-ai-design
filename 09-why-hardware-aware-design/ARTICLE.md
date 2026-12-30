@@ -24,7 +24,11 @@ An alternative is to read the available output directly, respecting the layout t
 
 In the board comparison, input synchronization and direct output access changed together. We held the compiled artifact fixed within each model comparison and kept the input sequence and execution arrangement comparable. The combined path improved unrestricted throughput. The experiment could not assign a share of that gain to the input change, the output change or an interaction between them.
 
-If I needed to separate those contributions, I would add two more comparisons. Keep the original output reader while changing the input handoff alone. Then restore the input path and change only the output reader, wherever the interface permits that combination. I would check the resulting outputs again before putting any of those timings side by side.
+We had already tried changing one boundary at a time on other detector variants. The new input handoff worked with the original output reader, and every integer output matched the reference. Binding native output buffers while leaving the standard input call in place did not work. The device run took about as long as usual, and the decoder returned as many boxes as the correct path. Neither figure exposed a problem. The raw integer codes did. They were all zero for every input and output we compared.
+
+A zero code is different from a zero score. The class outputs used a negative zero point, so a zero code decoded to a positive score at every location. The decoder had enough candidates to fill its list to the limit, a limit the correct path also reached. A plausible box count was no longer enough to show that the buffers held valid outputs.
+
+We dropped the output-only combination. Later trials qualified the input binding first and added direct output access on top of it. Because the output-only runs failed the payload check, we have no valid timing for that change by itself. The gain in the board comparison remains undivided. Why the codes stayed at zero in our setup is also unresolved.
 
 ## A row is wider than it looks
 
@@ -66,7 +70,7 @@ Each scheduled run contains twenty synthetic frame times. Sort them and choose t
 
 On the steady schedule the packed percentiles are 51 and 53 milliseconds. The direct percentiles are 47 and 49. Their means are 52 and 48. On the sparse schedule the packed mean drops to 40 while the direct mean remains at 48. The same direct result that looked attractive against one reference is now eight milliseconds slower than the other.
 
-The example requires equal logical output, a strict gain in open throughput and no increase in mean scheduled p95 for the selected load. Steady earns a review. Sparse keeps the packed reader. Try overriding the stride with three and the program refuses to compare timings at all. A parser reading padding as predictions has already failed the first condition.
+The example requires equal logical output, a strict gain in open throughput and no increase in mean scheduled p95 for the selected load. Steady earns a review. Sparse keeps the packed reader. Try overriding the stride with three and the program refuses to compare timings at all. A parser reading padding as predictions has already failed the first condition. The test suite does the same with direct buffers full of zeros. Their timing records still look good, and the comparison never reaches them.
 
 ## What goes into the next model design?
 
@@ -86,6 +90,6 @@ The result that stayed with me was the extra wait on the lighter schedule. It ga
 
 [Paired runs](https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/09-why-hardware-aware-design/fixtures/runs.json)
 
-[Reader and timing tests](https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/09-why-hardware-aware-design/tests/test_compare_paths.py)
+[Reader and timing tests](https://github.com/ahan-web/hardware-aware-ai-design/blob/4f2c75ce8a77906ee18928dec66b19ccb139d130/09-why-hardware-aware-design/tests/test_compare_paths.py)
 
-[Design decision](https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/09-why-hardware-aware-design/ADR.md)
+[Design decision](https://github.com/ahan-web/hardware-aware-ai-design/blob/4f2c75ce8a77906ee18928dec66b19ccb139d130/09-why-hardware-aware-design/ADR.md)

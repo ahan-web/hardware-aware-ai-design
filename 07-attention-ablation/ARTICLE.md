@@ -30,17 +30,17 @@ The investigation separated those interventions and compared changes at individu
 
 The combined removal shortened latency under a tested load and reduced both overall average precision and average precision on small objects. Average precision summarizes precision and recall as detections are ranked by confidence. The small object calculation focuses on a size range that can be easy to overlook in an overall score. A change in either measure deserves investigation even if a particular operating threshold happens to give an appealing count.
 
-There were also limits on what the completed runs could support. A stricter coordinate comparison with the original model remained unresolved for the export used as a diagnostic reference. A more demanding operating condition stopped during warmup. The first issue limits which model comparison I can claim. The second leaves no main measurement interval for that load. Neither gap can be repaired by averaging the good runs.
+There were also limits on what we could conclude from these trials. The export used as a diagnostic reference failed a stricter coordinate comparison with the original model. Whether the two could still be treated as equivalent for these tests remained undecided. A run under a more demanding operating condition stopped during warmup. The first issue limits which model comparison I can claim. The second leaves no main measurement interval for that load. Neither gap can be repaired by averaging the good runs.
 
 ## Give the original model two jobs
 
-Suppose I start with a checkpoint whose small object behavior is acceptable. I modify a block and train the resulting network again. If the score improves, the extra optimization itself is a possible explanation. If the score falls, I still want to know whether an unchanged model exposed to the same training would have lost some of that capability too.
+Our own control showed why one reference was not enough. We trained an unchanged copy of the model under the same budget as the candidates. On the main evaluation set its overall average precision rose, its average precision on small objects fell and it produced more false positives at the operating threshold. A candidate compared only with the starting checkpoint could have been blamed for a small object loss that also occurs without any structural change.
 
 I keep a copy of the starting checkpoint as an anchor. That tells me how much of the starting capability survived. I also need an unchanged architecture trained under the same budget as the candidate. That control tells me how well the old design could have done with the same opportunity. Both comparisons belong in the record, particularly when the second round of training improves the control.
 
 For each candidate I divide the parameters into groups. Some carry over with their surroundings essentially intact. Others keep their values but sit next to a changed operation. A third group has to learn from a fresh initialization. This inventory tells me what to restore when repeating a run and where to look if a new module appears to do very little.
 
-For a fair first comparison I keep the data order, training budget and endpoint fixed. I also record the initial state for each architecture and the treatment of normalization statistics. A promising intermediate checkpoint makes a useful diagnostic. Replacing the registered endpoint with that checkpoint would let the validation results choose the comparison after the fact.
+For a fair first comparison I keep the data order, training budget and endpoint fixed. I also record the initial state for each architecture and the treatment of normalization statistics. A promising intermediate checkpoint makes a useful diagnostic. One unchanged model did score higher on the main evaluation set at an earlier checkpoint than at its registered endpoint. We reported the difference and kept the endpoint. Switching would have let the validation results choose the comparison after the fact.
 
 ## Two ways to keep some context
 
@@ -50,7 +50,7 @@ Another design keeps the query positions while reducing the spatial resolution o
 
 On paper, reducing the number of keys reduces the width of the relationship table. On a board, creating those keys may involve pooling, rearranging a tensor or moving work to the CPU. I would check where those operations execute and time the complete path again. A smaller matrix multiplication alone gives me no reliable multiplier for frame throughput.
 
-At the time of this review, both follow-up designs had completed training under a common policy. The full board comparison was still outstanding, and a tailored training policy was under investigation. Neither design had earned adoption. To assess it, I would restore the same initial state for the same structure, change the learning policy and compare against that structure under the common policy. Changing both the optimizer and its decay settings together would test the combination. I would leave attribution to another experiment.
+At the time of this review, both follow-up designs had completed training under a common policy. The full board comparison was still outstanding, and a tailored training policy was under investigation. Neither design had earned adoption. The completed removal trials had already given us a reason for caution about tailoring. Every schedule we tried with lower learning rates on inherited layers finished behind the common policy in overall average precision. To assess a tailored policy for the new designs, I would restore the same initial state for the same structure, change the learning policy and compare against that structure under the common policy. Changing both the optimizer and its decay settings together would test the combination. I would leave attribution to another experiment.
 
 ## A small comparison you can audit
 
@@ -78,4 +78,4 @@ Finally I would repeat the scheduled tests and account for missed work, queues t
 
 [Decision tests](https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/07-attention-ablation/tests/test_compare_variants.py)
 
-[Design decision](https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/07-attention-ablation/ADR.md)
+[Design decision](https://github.com/ahan-web/hardware-aware-ai-design/blob/4f2c75ce8a77906ee18928dec66b19ccb139d130/07-attention-ablation/ADR.md)
