@@ -1,0 +1,48 @@
+# Can 15 FPS Still Miss a Deadline?
+
+Count completions in a window, then follow each scheduled ID until it finishes. The two populations can differ even when their sizes agree.
+
+## Reproduce
+
+Run separately from this directory with Python 3.9 or later, standard library only. [timeline.json](fixtures/timeline.json) is a synthetic closed trace. It includes pre-roll, drain and an invented receiver clock. There is no video, network or hardware dependency.
+
+```sh
+python3 -B src/frame_timeline.py fixtures/timeline.json base
+python3 -B src/frame_timeline.py fixtures/timeline.json boundary
+python3 -B src/frame_timeline.py fixtures/timeline.json waiting
+python3 -B src/frame_timeline.py fixtures/timeline.json duplicate
+python3 -B src/frame_timeline.py fixtures/timeline.json reverse
+python3 -B src/frame_timeline.py fixtures/timeline.json no-display
+python3 -B src/frame_timeline.py fixtures/timeline.json no-receipt
+python3 -B src/frame_timeline.py fixtures/timeline.json unfinished
+python3 -B src/frame_timeline.py fixtures/timeline.json partial
+python3 -B -m unittest discover -s tests -v
+```
+
+Case | Exit | Expected evidence
+--- | --- | ---
+base | 0 | 30 completions, 29 paired within the window, 15 in each second, reserve p95 of 91 ms, camera p95 of 85 ms
+boundary | 1 | 14 then 16 completions, average 15 FPS
+waiting | 1 | ID 7 takes 186 ms, reserve p95 still 91 ms
+duplicate | 1 | Repeated ID 2
+reverse | 1 | ID 4 collected before submission
+no-display | 1 | ID 8 lacks a display event
+no-receipt | 1 | 30 displays and 29 receipts, no receipt for ID 8
+unfinished | 1 | No completion for ID 9, only 29 latency samples
+partial | 2 | Missing camera timestamp for ID 3, timing evidence incomplete
+
+All unit tests should pass. A case applies sparse field edits by original ID to the same rows. The code computes every outcome.
+
+## Follow the clocks
+
+All times are integer milliseconds. Reservation, camera timestamp mapped to board time, fetch, submission, collection, postprocessing completion (`done`) and local display use one monotonic board axis. The receiver clock leads it by exactly 5000 ms here. Subtract the offset before checking event order and counting receptions. An unknown offset is incomplete evidence. Real devices require clock alignment and an uncertainty estimate.
+
+For ID i from -1 through 29, reserve at floor(1000 i / 15). The base events follow at offsets 6, 15, 27, 81, 91, 106 and 121 ms on board time. This exercise assumes a scheduled capture after each reservation and a display and receipt for every completed ID. A null terminal event in a closed trace means the expected event was absent. A missing intermediate timestamp means instrumentation is incomplete.
+
+- Count each event independently in [0, 2000). The target is 15 completions per aligned second. IDs 0 through 29 are expected reservations.
+- ID -1 finishes inside after starting earlier. ID 29 finishes during drain. Neither is a drop. Only a recorded completion at or after the end qualifies as carry-out.
+- For reservations inside the window, use all known finishes including drain. Report the nearest-rank p95 (sorted one-based rank ceil(0.95 n)) from both reservation and camera to completion. Check each reservation against an inclusive 145 ms limit. Missing completions still fail the audit.
+
+## Limits
+
+The synthetic schedule verifies arithmetic. It cannot measure RKNPU execution, concurrent capacity, pixel equivalence, physical presentation or delivery reliability. Collect both endpoint traces, applied clock mappings and actual queue policy before evaluating a live path. See the [decision record](ADR.md).
