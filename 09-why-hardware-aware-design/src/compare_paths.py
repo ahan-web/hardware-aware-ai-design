@@ -50,7 +50,8 @@ def paired(data, runs, load):
             if any(row[k] != data[k] for k in ("model", "inputs")):
                 raise ValueError(f"{load} model or inputs changed")
             path = row["path"]
-            if row["order"] != (pair if path == "packed" else 3 - pair):
+            expected_order = pair if path == "packed" else 3 - pair
+            if type(row["order"]) is not int or row["order"] != expected_order:
                 raise ValueError(f"{load} order mismatch")
             if load == "open":
                 count, window = row["completions"], row["window_ms"]
@@ -66,7 +67,8 @@ def paired(data, runs, load):
 def evaluate(data, runs, load, stride=None):
     check_outputs(data, stride)
     for row in runs:
-        if row["load"] not in ("open", "steady", "sparse") or row["pair"] not in (1, 2):
+        if (row["load"] not in ("open", "steady", "sparse") or
+                type(row["pair"]) is not int or row["pair"] not in (1, 2)):
             raise ValueError("unregistered load or pair")
     before, after = paired(data, runs, "open")
     old, new = paired(data, runs, load)

@@ -90,3 +90,10 @@ class Paths(unittest.TestCase):
     def test_boolean_latency(self):
         with self.assertRaisesRegex(ValueError, "latency"):
             p95([1] * 19 + [True])
+
+    def test_boolean_pair_and_order(self):
+        for key in ("pair", "order"):
+            self.runs[0][key] = True
+            with self.subTest(key=key), self.assertRaisesRegex(ValueError, key):
+                self.check("steady")
+            self.runs[0][key] = 1
