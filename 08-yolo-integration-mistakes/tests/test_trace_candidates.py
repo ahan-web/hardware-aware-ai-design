@@ -70,3 +70,9 @@ class Replay(unittest.TestCase):
         self.frame["sites"][0]["box"][2] = 2
         with self.assertRaisesRegex(ValueError, "box"):
             replay(self.frame)
+
+    def test_score_mapping(self):
+        for scores in ([0.7], {"A": True}, {"B": "0.3"}):
+            self.frame["sites"][0]["scores"] = scores
+            with self.subTest(scores=scores), self.assertRaisesRegex(ValueError, "scores"):
+                replay(self.frame)

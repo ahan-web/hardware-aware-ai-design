@@ -86,3 +86,7 @@ class Paths(unittest.TestCase):
         self.runs.append(self.runs[-1])
         with self.assertRaisesRegex(ValueError, "duplicate"):
             self.check("sparse")
+
+    def test_boolean_latency(self):
+        with self.assertRaisesRegex(ValueError, "latency"):
+            p95([1] * 19 + [True])

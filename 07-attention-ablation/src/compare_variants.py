@@ -35,6 +35,9 @@ def summarize(plan, rows, name):
     for row in rows:
         if row["variant"] != name:
             continue
+        for key in ("load", "repeat"):
+            if not row.get(key):
+                raise Incomplete(f"{name} missing {key}")
         pair = row["load"], row["repeat"]
         if pair not in pairs or pair in observations:
             raise ValueError(f"{name} duplicate or unregistered pair {pair}")

@@ -74,3 +74,11 @@ class Comparison(unittest.TestCase):
         self.first["small"] = "42"
         with self.assertRaisesRegex(ValueError, "inconsistent"):
             self.check()
+
+    def test_missing_pair_field(self):
+        for key in ("load", "repeat"):
+            previous = self.first[key]
+            self.first[key] = ""
+            with self.subTest(key=key), self.assertRaisesRegex(Incomplete, key):
+                self.check()
+            self.first[key] = previous

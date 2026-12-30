@@ -25,8 +25,10 @@ def validate(frame):
                 raise ValueError(f"invalid box at {item['id']}")
     for site in frame["sites"]:
         scores = site["scores"]
-        if not scores or any(not label or "/" in label or not 0 <= v <= 1
-                             for label, v in scores.items()):
+        if not isinstance(scores, dict) or not scores:
+            raise ValueError(f"invalid scores at {site['id']}")
+        if any(not label or "/" in label or type(v) not in (int, float) or not 0 <= v <= 1
+               for label, v in scores.items()):
             raise ValueError(f"invalid scores at {site['id']}")
 
 

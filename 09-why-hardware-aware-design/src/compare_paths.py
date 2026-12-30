@@ -33,7 +33,7 @@ def check_outputs(data, stride=None):
 def p95(samples):
     if len(samples) != 20:
         raise Incomplete("expected 20 scheduled frames per run")
-    if any(not math.isfinite(x) or x <= 0 for x in samples):
+    if any(type(x) not in (int, float) or not math.isfinite(x) or x <= 0 for x in samples):
         raise ValueError("invalid latency")
     return sorted(samples)[math.ceil(0.95 * len(samples)) - 1]
 
