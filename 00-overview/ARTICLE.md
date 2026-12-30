@@ -1,6 +1,6 @@
 # How Board Measurements Change the Next Training Run
 
-[English](ARTICLE.md) · [한국어](ARTICLE.ko.md) · [README](../README.md)
+[English](ARTICLE.md) · [한국어](ARTICLE.ko.md) · [README](../README.md) · [ADR](ADR.md)
 
 ![Trace a miss, measure delay, revise the model and repeat training and replay](cover.png)
 
@@ -80,7 +80,7 @@ For a timing problem, start with the input and output comparison in part nine. C
 
 That last result changes what I would put in a training proposal. Along with the proposed block and its initialization, I would specify the output layout, the workloads that matter and the objects whose loss would rule out the change. If the evidence points to a reader or a queue, I can fix that first. When the next training run really is warranted, I know which failure it has to address.
 
-## Explore the nine exercises
+## Explore the eleven exercises
 
 1. [Where Did the Detection Disappear?](../01-detection-baseline/ARTICLE.md) · [Exercise folder](https://github.com/ahan-web/rk3588-hardware-aware-detection/tree/230543908d9ec8d9e81313ef7852b32047ad1ee3/01-detection-baseline)
 2. [Did Retraining Improve Both Classes?](../02-yolo-training-audit/ARTICLE.md) · [Exercise folder](https://github.com/ahan-web/rk3588-hardware-aware-detection/tree/230543908d9ec8d9e81313ef7852b32047ad1ee3/02-yolo-training-audit)
@@ -91,3 +91,5 @@ That last result changes what I would put in a training proposal. Along with the
 7. [Can We Reduce Attention Without Losing Small Objects?](../07-attention-ablation/ARTICLE.md) · [Exercise folder](https://github.com/ahan-web/rk3588-hardware-aware-detection/tree/230543908d9ec8d9e81313ef7852b32047ad1ee3/07-attention-ablation)
 8. [Five Checks Before I Blame a YOLO Model for Missed Detections](../08-yolo-integration-mistakes/ARTICLE.md) · [Exercise folder](https://github.com/ahan-web/rk3588-hardware-aware-detection/tree/230543908d9ec8d9e81313ef7852b32047ad1ee3/08-yolo-integration-mistakes)
 9. [Why Better Throughput Made Me Recheck Latency on the RK3588](../09-why-hardware-aware-design/ARTICLE.md) · [Exercise folder](https://github.com/ahan-web/rk3588-hardware-aware-detection/tree/230543908d9ec8d9e81313ef7852b32047ad1ee3/09-why-hardware-aware-design)
+10. [Did Fusion Remove the Write?](../10-layout-and-fusion/ARTICLE.md) · [Exercise folder](../10-layout-and-fusion/)
+11. [From a Hot Stage to a Repeatable Design Decision](../11-profile-to-replay/ARTICLE.md) · [Exercise folder](../11-profile-to-replay/)

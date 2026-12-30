@@ -1,6 +1,6 @@
 # Hardware-Aware Object Detection on RK3588
 
-A small object disappears from the final list. Should you change the training data, the exported graph, the decoder or the model itself? These nine independent Python exercises show how to isolate the cause before deciding whether to retrain.
+A small object disappears from the final list. Should you change the training data, the exported graph, the decoder or the model itself? These eleven independent Python exercises show how to isolate the cause before deciding whether to retrain.
 
 The design questions come from work with YOLO and the RKNPU. **Every example uses synthetic inputs on a host CPU.** You can reproduce the checks without a board, weights, a camera or a conversion tool.
 
@@ -15,6 +15,7 @@ The Python implementations and fixtures were written for these exercises. The co
        +-- Repeat 02 through 06 with a matched control
 
 Applied cases  | 08 Trace a missing candidate | 09 Compare I/O paths
+Design checks  | 10 Trace temporary writes   | 11 Review a replay
 ```
 
 The arrows show the order of investigation. Each folder has its own inputs and assumptions. You can start anywhere.
@@ -33,6 +34,10 @@ The arrows show the order of investigation. Each folder has its own inputs and a
 | 07 | [Can We Reduce Attention Without Losing Small Objects?](07-attention-ablation/ARTICLE.md) | [작은 객체를 놓치지 않고 어텐션을 줄일 수 있을까?](07-attention-ablation/ARTICLE.ko.md) | [PNG](07-attention-ablation/cover.png) |
 | 08 | [Five Checks Before I Blame a YOLO Model for Missed Detections](08-yolo-integration-mistakes/ARTICLE.md) | [미검출이 YOLO 모델 탓이라고 판단하기 전에 확인하는 다섯 가지](08-yolo-integration-mistakes/ARTICLE.ko.md) | [PNG](08-yolo-integration-mistakes/cover.png) |
 | 09 | [Why Better Throughput Made Me Recheck Latency on the RK3588](09-why-hardware-aware-design/ARTICLE.md) | [RK3588에서 처리량이 늘자 지연 시간을 다시 확인한 이유](09-why-hardware-aware-design/ARTICLE.ko.md) | [PNG](09-why-hardware-aware-design/cover.png) |
+| 10 | [Did Fusion Remove the Write?](10-layout-and-fusion/ARTICLE.md) | [연산을 융합하면 중간 쓰기도 사라질까?](10-layout-and-fusion/ARTICLE.ko.md) | [PNG](10-layout-and-fusion/cover.png) |
+| 11 | [From a Hot Stage to a Repeatable Design Decision](11-profile-to-replay/ARTICLE.md) | [프로파일로 변경 대상을 고르고 설계 판단을 재현하는 법](11-profile-to-replay/ARTICLE.ko.md) | [PNG](11-profile-to-replay/cover.png) |
+
+[When should a miss trigger retraining?](00-overview/ADR.md) · [Layout decision](10-layout-and-fusion/ADR.md) · [Replay decision](11-profile-to-replay/ADR.md)
 
 ## Try one decision
 
@@ -67,6 +72,8 @@ Expect exit 1. The coordinates still match, but all four probabilities reconstru
 | [07 Attention ablation](07-attention-ablation/) | Which changes deserve another test? | Omission fails quality checks. Narrowing earns synthetic review only. Interrupted runs stay pending. |
 | [08 Integration review](08-yolo-integration-mistakes/) | Which rule first removed the candidate? | A lower threshold recovers g3. It cannot restore g2 after top-only selection. |
 | [09 I/O comparison](09-why-hardware-aware-design/) | Does the faster path help at both loads? | Direct access earns review under the steady schedule. The sparse schedule keeps the packed path. |
+| [10 Layout and fusion](10-layout-and-fusion/) | Does a shorter profile prove a write disappeared? | The same label covers six temporary elements written, zero or an unknown count. |
+| [11 Profile to replay](11-profile-to-replay/) | Should a change advance to independent replay? | All four synthetic pairs qualify. A single late frame can reverse the decision. |
 
 ## Run and test
 
@@ -82,7 +89,7 @@ To run all suites from the repository root, use a separate working directory for
 
 ```sh
 (
-  for exercise in 0[1-9]-*/; do
+  for exercise in 0[1-9]-*/ 1[01]-*/; do
     (cd "$exercise" && python3 -B -m unittest discover -s tests -v) || exit 1
   done
 )

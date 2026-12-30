@@ -1,0 +1,13 @@
+{
+  "profile": {"prepare": 3, "mix": 8, "select": 2},
+  "target": "mix",
+  "limit_ticks": 14,
+  "min_saving": 2,
+  "replay": {"even": ["p", "q"], "burst": ["r", "s"]},
+  "pairs": [
+    {"load": "even", "order": "AB", "A": [["p", 6, 13], ["q", 4, 12]], "B": [["p", 6, 11], ["q", 4, 11]]},
+    {"load": "even", "order": "BA", "A": [["p", 6, 12], ["q", 4, 12]], "B": [["p", 6, 11], ["q", 4, 11]]},
+    {"load": "burst", "order": "AB", "A": [["r", 3, 14], ["s", 8, 13]], "B": [["r", 3, 12], ["s", 8, 12]]},
+    {"load": "burst", "order": "BA", "A": [["r", 3, 14], ["s", 8, 14]], "B": [["r", 3, 12], ["s", 8, 14]]}
+  ]
+}

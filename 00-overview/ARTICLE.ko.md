@@ -1,6 +1,6 @@
 # 보드 실측 결과가 다음 학습을 어떻게 바꾸는가
 
-[English](ARTICLE.md) · [한국어](ARTICLE.ko.md) · [README](../README.md)
+[English](ARTICLE.md) · [한국어](ARTICLE.ko.md) · [README](../README.md) · [ADR](ADR.md)
 
 ![미검출 추적과 지연 측정, 모델 수정, 재학습과 재현을 반복하는 과정](cover.png)
 
@@ -80,7 +80,7 @@
 
 마지막 결과를 보니 다음 학습 제안서에 담을 내용도 달라집니다. 제안하는 블록과 초기화 방법에 더해 출력 데이터의 레이아웃, 실제로 고려해야 할 작업 부하, 놓치면 변경안을 기각해야 할 객체까지 명시하겠습니다. 데이터를 읽는 코드나 큐가 원인이라는 근거가 있다면 그곳부터 고칠 수 있습니다. 정말로 다시 학습해야 할 때는 어떤 문제를 해결해야 하는지도 분명해집니다.
 
-## 아홉 가지 실습 살펴보기
+## 열한 가지 실습 살펴보기
 
 1. [검출 결과는 어디서 사라졌을까?](../01-detection-baseline/ARTICLE.ko.md) · [실습 폴더](https://github.com/ahan-web/rk3588-hardware-aware-detection/tree/230543908d9ec8d9e81313ef7852b32047ad1ee3/01-detection-baseline)
 2. [재학습으로 두 클래스 모두 개선됐을까?](../02-yolo-training-audit/ARTICLE.ko.md) · [실습 폴더](https://github.com/ahan-web/rk3588-hardware-aware-detection/tree/230543908d9ec8d9e81313ef7852b32047ad1ee3/02-yolo-training-audit)
@@ -91,3 +91,5 @@
 7. [작은 객체를 놓치지 않고 어텐션을 줄일 수 있을까?](../07-attention-ablation/ARTICLE.ko.md) · [실습 폴더](https://github.com/ahan-web/rk3588-hardware-aware-detection/tree/230543908d9ec8d9e81313ef7852b32047ad1ee3/07-attention-ablation)
 8. [미검출이 YOLO 모델 탓이라고 판단하기 전에 확인하는 다섯 가지](../08-yolo-integration-mistakes/ARTICLE.ko.md) · [실습 폴더](https://github.com/ahan-web/rk3588-hardware-aware-detection/tree/230543908d9ec8d9e81313ef7852b32047ad1ee3/08-yolo-integration-mistakes)
 9. [RK3588에서 처리량이 늘자 지연 시간을 다시 확인한 이유](../09-why-hardware-aware-design/ARTICLE.ko.md) · [실습 폴더](https://github.com/ahan-web/rk3588-hardware-aware-detection/tree/230543908d9ec8d9e81313ef7852b32047ad1ee3/09-why-hardware-aware-design)
+10. [연산을 융합하면 중간 쓰기도 사라질까?](../10-layout-and-fusion/ARTICLE.ko.md) · [실습 폴더](../10-layout-and-fusion/)
+11. [프로파일로 변경 대상을 고르고 설계 판단을 재현하는 법](../11-profile-to-replay/ARTICLE.ko.md) · [실습 폴더](../11-profile-to-replay/)
