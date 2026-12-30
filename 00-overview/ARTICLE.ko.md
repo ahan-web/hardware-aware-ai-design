@@ -82,14 +82,14 @@
 
 ## 열한 가지 실습 살펴보기
 
-1. [검출 결과는 어디서 사라졌을까?](../01-detection-baseline/ARTICLE.ko.md) · [실습 폴더](https://github.com/ahan-web/rk3588-hardware-aware-detection/tree/230543908d9ec8d9e81313ef7852b32047ad1ee3/01-detection-baseline)
-2. [재학습으로 두 클래스 모두 개선됐을까?](../02-yolo-training-audit/ARTICLE.ko.md) · [실습 폴더](https://github.com/ahan-web/rk3588-hardware-aware-detection/tree/230543908d9ec8d9e81313ef7852b32047ad1ee3/02-yolo-training-audit)
-3. [가중치가 같은데 검출 결과가 달라질 수 있을까?](../03-fp32-parity/ARTICLE.ko.md) · [실습 폴더](https://github.com/ahan-web/rk3588-hardware-aware-detection/tree/230543908d9ec8d9e81313ef7852b32047ad1ee3/03-fp32-parity)
-4. [INT8에서 점수는 왜 사라졌을까?](../04-rknn-output-contract/ARTICLE.ko.md) · [실습 폴더](https://github.com/ahan-web/rk3588-hardware-aware-detection/tree/230543908d9ec8d9e81313ef7852b32047ad1ee3/04-rknn-output-contract)
-5. [15 FPS를 유지해도 처리 기한을 넘길 수 있을까?](../05-frame-timeline/ARTICLE.ko.md) · [실습 폴더](https://github.com/ahan-web/rk3588-hardware-aware-detection/tree/230543908d9ec8d9e81313ef7852b32047ad1ee3/05-frame-timeline)
-6. [실제로 줄어든 메모리 비용은 무엇일까?](../06-memory-evidence/ARTICLE.ko.md) · [실습 폴더](https://github.com/ahan-web/rk3588-hardware-aware-detection/tree/230543908d9ec8d9e81313ef7852b32047ad1ee3/06-memory-evidence)
-7. [작은 객체를 놓치지 않고 어텐션을 줄일 수 있을까?](../07-attention-ablation/ARTICLE.ko.md) · [실습 폴더](https://github.com/ahan-web/rk3588-hardware-aware-detection/tree/230543908d9ec8d9e81313ef7852b32047ad1ee3/07-attention-ablation)
-8. [미검출이 YOLO 모델 탓이라고 판단하기 전에 확인하는 다섯 가지](../08-yolo-integration-mistakes/ARTICLE.ko.md) · [실습 폴더](https://github.com/ahan-web/rk3588-hardware-aware-detection/tree/230543908d9ec8d9e81313ef7852b32047ad1ee3/08-yolo-integration-mistakes)
-9. [RK3588에서 처리량이 늘자 지연 시간을 다시 확인한 이유](../09-why-hardware-aware-design/ARTICLE.ko.md) · [실습 폴더](https://github.com/ahan-web/rk3588-hardware-aware-detection/tree/230543908d9ec8d9e81313ef7852b32047ad1ee3/09-why-hardware-aware-design)
+1. [검출 결과는 어디서 사라졌을까?](../01-detection-baseline/ARTICLE.ko.md) · [실습 폴더](../01-detection-baseline/)
+2. [재학습으로 두 클래스 모두 개선됐을까?](../02-yolo-training-audit/ARTICLE.ko.md) · [실습 폴더](../02-yolo-training-audit/)
+3. [가중치가 같은데 검출 결과가 달라질 수 있을까?](../03-fp32-parity/ARTICLE.ko.md) · [실습 폴더](../03-fp32-parity/)
+4. [INT8에서 점수는 왜 사라졌을까?](../04-rknn-output-contract/ARTICLE.ko.md) · [실습 폴더](../04-rknn-output-contract/)
+5. [15 FPS를 유지해도 처리 기한을 넘길 수 있을까?](../05-frame-timeline/ARTICLE.ko.md) · [실습 폴더](../05-frame-timeline/)
+6. [실제로 줄어든 메모리 비용은 무엇일까?](../06-memory-evidence/ARTICLE.ko.md) · [실습 폴더](../06-memory-evidence/)
+7. [작은 객체를 놓치지 않고 어텐션을 줄일 수 있을까?](../07-attention-ablation/ARTICLE.ko.md) · [실습 폴더](../07-attention-ablation/)
+8. [미검출이 YOLO 모델 탓이라고 판단하기 전에 확인하는 다섯 가지](../08-yolo-integration-mistakes/ARTICLE.ko.md) · [실습 폴더](../08-yolo-integration-mistakes/)
+9. [RK3588에서 처리량이 늘자 지연 시간을 다시 확인한 이유](../09-why-hardware-aware-design/ARTICLE.ko.md) · [실습 폴더](../09-why-hardware-aware-design/)
 10. [연산을 융합하면 중간 쓰기도 사라질까?](../10-layout-and-fusion/ARTICLE.ko.md) · [실습 폴더](../10-layout-and-fusion/)
 11. [프로파일로 변경 대상을 고르고 설계 판단을 재현하는 법](../11-profile-to-replay/ARTICLE.ko.md) · [실습 폴더](../11-profile-to-replay/)

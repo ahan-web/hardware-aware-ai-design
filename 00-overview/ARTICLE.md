@@ -82,14 +82,14 @@ That last result changes what I would put in a training proposal. Along with the
 
 ## Explore the eleven exercises
 
-1. [Where Did the Detection Disappear?](../01-detection-baseline/ARTICLE.md) · [Exercise folder](https://github.com/ahan-web/rk3588-hardware-aware-detection/tree/230543908d9ec8d9e81313ef7852b32047ad1ee3/01-detection-baseline)
-2. [Did Retraining Improve Both Classes?](../02-yolo-training-audit/ARTICLE.md) · [Exercise folder](https://github.com/ahan-web/rk3588-hardware-aware-detection/tree/230543908d9ec8d9e81313ef7852b32047ad1ee3/02-yolo-training-audit)
-3. [Can Identical Weights Produce Different Detections?](../03-fp32-parity/ARTICLE.md) · [Exercise folder](https://github.com/ahan-web/rk3588-hardware-aware-detection/tree/230543908d9ec8d9e81313ef7852b32047ad1ee3/03-fp32-parity)
-4. [Why Did INT8 Erase the Scores?](../04-rknn-output-contract/ARTICLE.md) · [Exercise folder](https://github.com/ahan-web/rk3588-hardware-aware-detection/tree/230543908d9ec8d9e81313ef7852b32047ad1ee3/04-rknn-output-contract)
-5. [Can 15 FPS Still Miss a Deadline?](../05-frame-timeline/ARTICLE.md) · [Exercise folder](https://github.com/ahan-web/rk3588-hardware-aware-detection/tree/230543908d9ec8d9e81313ef7852b32047ad1ee3/05-frame-timeline)
-6. [Which Memory Cost Did We Actually Reduce?](../06-memory-evidence/ARTICLE.md) · [Exercise folder](https://github.com/ahan-web/rk3588-hardware-aware-detection/tree/230543908d9ec8d9e81313ef7852b32047ad1ee3/06-memory-evidence)
-7. [Can We Reduce Attention Without Losing Small Objects?](../07-attention-ablation/ARTICLE.md) · [Exercise folder](https://github.com/ahan-web/rk3588-hardware-aware-detection/tree/230543908d9ec8d9e81313ef7852b32047ad1ee3/07-attention-ablation)
-8. [Five Checks Before I Blame a YOLO Model for Missed Detections](../08-yolo-integration-mistakes/ARTICLE.md) · [Exercise folder](https://github.com/ahan-web/rk3588-hardware-aware-detection/tree/230543908d9ec8d9e81313ef7852b32047ad1ee3/08-yolo-integration-mistakes)
-9. [Why Better Throughput Made Me Recheck Latency on the RK3588](../09-why-hardware-aware-design/ARTICLE.md) · [Exercise folder](https://github.com/ahan-web/rk3588-hardware-aware-detection/tree/230543908d9ec8d9e81313ef7852b32047ad1ee3/09-why-hardware-aware-design)
+1. [Where Did the Detection Disappear?](../01-detection-baseline/ARTICLE.md) · [Exercise folder](../01-detection-baseline/)
+2. [Did Retraining Improve Both Classes?](../02-yolo-training-audit/ARTICLE.md) · [Exercise folder](../02-yolo-training-audit/)
+3. [Can Identical Weights Produce Different Detections?](../03-fp32-parity/ARTICLE.md) · [Exercise folder](../03-fp32-parity/)
+4. [Why Did INT8 Erase the Scores?](../04-rknn-output-contract/ARTICLE.md) · [Exercise folder](../04-rknn-output-contract/)
+5. [Can 15 FPS Still Miss a Deadline?](../05-frame-timeline/ARTICLE.md) · [Exercise folder](../05-frame-timeline/)
+6. [Which Memory Cost Did We Actually Reduce?](../06-memory-evidence/ARTICLE.md) · [Exercise folder](../06-memory-evidence/)
+7. [Can We Reduce Attention Without Losing Small Objects?](../07-attention-ablation/ARTICLE.md) · [Exercise folder](../07-attention-ablation/)
+8. [Five Checks Before I Blame a YOLO Model for Missed Detections](../08-yolo-integration-mistakes/ARTICLE.md) · [Exercise folder](../08-yolo-integration-mistakes/)
+9. [Why Better Throughput Made Me Recheck Latency on the RK3588](../09-why-hardware-aware-design/ARTICLE.md) · [Exercise folder](../09-why-hardware-aware-design/)
 10. [Did Fusion Remove the Write?](../10-layout-and-fusion/ARTICLE.md) · [Exercise folder](../10-layout-and-fusion/)
 11. [From a Hot Stage to a Repeatable Design Decision](../11-profile-to-replay/ARTICLE.md) · [Exercise folder](../11-profile-to-replay/)
