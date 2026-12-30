@@ -1,0 +1,20 @@
+[
+  {"scene":"t1","source":"g1","id":"u1","split":"train","tiles":"AB","noise":1,"reviewed":"AB"},
+  {"scene":"t2","source":"g2","id":"u2","split":"train","tiles":"BA","noise":2,"reviewed":"AB"},
+  {"scene":"t3","source":"g3","id":"u3","split":"train","tiles":"A.","noise":2,"reviewed":"AB"},
+  {"scene":"t4","source":"g4","id":"u4","split":"train","tiles":".B","noise":1,"reviewed":"AB"},
+  {"scene":"t5","source":"g5","id":"u5","split":"train","tiles":"BA","noise":3,"reviewed":"AB"},
+  {"scene":"t6","source":"g6","id":"u6","split":"train","tiles":"..","noise":3,"reviewed":"AB"},
+  {"scene":"t7","source":"g7","id":"u7","split":"train","tiles":"B.","noise":2,"reviewed":"AB","replace":"A."},
+  {"scene":"t8","source":"g8","id":"u8","split":"train","tiles":"BA","noise":4,"reviewed":"AB","replace":"AA"},
+  {"scene":"s1","source":"k1","id":"v1","split":"eval","tiles":"AB","noise":1,"reviewed":"AB"},
+  {"scene":"s2","source":"k2","id":"v2","split":"eval","tiles":"BA","noise":4,"reviewed":"AB"},
+  {"scene":"s3","source":"k3","id":"v3","split":"eval","tiles":"A.","noise":5,"reviewed":"AB"},
+  {"scene":"s4","source":"k4","id":"v4","split":"eval","tiles":".B","noise":6,"reviewed":"AB"},
+  {"scene":"s5","source":"k5","id":"v5","split":"eval","tiles":"BA","noise":7,"reviewed":"AB"},
+  {"scene":"s6","source":"k6","id":"v6","split":"eval","tiles":"..","noise":7,"reviewed":"AB"},
+  {"scene":"s7","source":"k7","id":"v7","split":"eval","tiles":"AB","noise":8,"reviewed":"A"},
+  {"scene":"s8","source":"k8","id":"v8","split":"eval","tiles":"BA","noise":9,"reviewed":"B"},
+  {"scene":"s9","source":"k9","id":"v9","split":"eval","tiles":"AB","noise":10,"reviewed":"AB"},
+  {"scene":"s10","source":"k10","id":"v10","split":"eval","tiles":"..","noise":10,"reviewed":"AB"}
+]

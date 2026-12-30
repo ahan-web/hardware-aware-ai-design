@@ -1,0 +1,9 @@
+{
+  "split_id": "tiles-v1",
+  "manifest": "fixtures/scenes.json",
+  "seed": 731,
+  "epochs": 7,
+  "learning_rate": 0.08,
+  "threshold": 0.65,
+  "iou": 0.5
+}
