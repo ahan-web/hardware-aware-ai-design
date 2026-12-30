@@ -28,6 +28,16 @@ class Replay(unittest.TestCase):
         self.assertEqual(table["p/B"], "suppressed by p/A")
         self.assertEqual(missing, ["g2", "g3"])
 
+    def test_cross_class_suppression_between_sites_after_top_only(self):
+        self.frame["sites"][1]["scores"] = {"B": 0.81}
+        aware, missed = replay(self.frame, top_only=True)
+        self.assertEqual(aware["q/B"], "kept, matched g2")
+        self.assertEqual(missed, ["g3"])
+        across, missed = replay(self.frame, top_only=True, agnostic=True)
+        self.assertEqual(across["q/B"], "suppressed by p/A")
+        self.assertEqual(across["p/B"], "site winner p/A")
+        self.assertEqual(missed, ["g2", "g3"])
+
     def test_inclusive_score(self):
         self.assertEqual(replay(self.frame, 0.42)[1], [])
         self.assertEqual(replay(self.frame, 0.42001)[1], ["g3"])

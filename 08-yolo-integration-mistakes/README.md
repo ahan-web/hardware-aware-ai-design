@@ -43,6 +43,17 @@ Use `--frame FILE` to supply the same JSON schema. A site gives one box in conti
 
 Change one switch at a time. Compare g2 with both NMS modes and both label policies, then repeat with the lower threshold. The duplicate q/A overlaps p/A by 7/9. The unmatched t/A survives at both thresholds. The printed cause is the first exclusion under that policy. Another rule could remove the same candidate if the first were relaxed.
 
+## Separate two sites from two labels at one site
+
+In a copy of the fixture named `two-sites.json`, change q's scores from `{"A": 0.81}` to `{"B": 0.81}`. Leave the annotations unchanged. Run each command separately.
+
+```sh
+python3 -B src/trace_candidates.py --frame two-sites.json --top-only --require g2
+python3 -B src/trace_candidates.py --frame two-sites.json --top-only --agnostic --require g2
+```
+
+Both runs reject p/B at selection. The first matches q/B to g2 (exit 0). The second lets p/A suppress q/B at IoU 7/9 (exit 1). The tests make this edit in memory. The exercise uses an inclusive score cutoff. The application code discussed in the article required the highest score to exceed its floor.
+
 ## Limits
 
 The frame tests policy mechanics only. The matching rule is a diagnostic convention. It cannot establish AP, an operational false alarm rate, the behavior of a particular decoder or how frequently these conflicts occur. Use independently reviewed scenes, including verified negatives, before proposing a change.
