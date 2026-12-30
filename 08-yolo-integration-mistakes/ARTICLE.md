@@ -44,7 +44,7 @@ First bypass the intermediate resize while keeping the 16 × 12 content and padd
 
 Direction deserves its own check. With sensor correction off, a comparison of brightness patterns indicated a half-turn at the model input in a test with the built-in camera. A separate demo had shown an upright preview with correction enabled. The usual stream supplied no frames during the check. Its orientation and the effect on accuracy remained open.
 
-The training settings I inspected allowed horizontal flips and disabled vertical flips and angle augmentation. A mirror image and a half-turn move the upper left corner to different places. Follow a different mark in each corner through capture, the shared buffer, the display and the tensor submitted for inference. Rotate only the preview and the model still sees the same pixels. Apply a half-turn twice along one path and the two corrections cancel.
+The training settings I inspected allowed left-right flips and disabled top-bottom flips and angle augmentation. A mirror image and a half-turn move the upper left corner to different places. Follow a different mark in each corner through capture, the shared buffer, the display and the tensor submitted for inference. Rotate only the preview and the model still sees the same pixels. Apply a half-turn twice along one path and the two corrections cancel.
 
 ## 4. Where did the score first change?
 

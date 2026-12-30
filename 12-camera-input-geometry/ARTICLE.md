@@ -36,7 +36,7 @@ The upright demonstration used sensor correction. A separate check with correcti
 
 That distinction changed my proposed fix. I’d put a large asymmetric card in view and follow one identified exposure through the actual startup path. Capture the pixel order just after acquisition, before the branch, at the preview and immediately before inference. If the application saves a separate copy, include it. Use patches large enough to survive downsampling. For a padded tensor inspect the corners of the image content. The outer corners may all be padding.
 
-Compare those observations with actual training samples. The configuration I reviewed enabled horizontal flips while vertical flips and angle augmentation were disabled. It couldn’t tell me the original orientation of every image. I would replay each reviewed frame upright and rotated, transform its annotations along with it and keep the detector fixed. So far the evidence suggests a difference in orientation between the tested configurations. I can’t put a number on its cost in missed detections.
+Compare those observations with actual training samples. The configuration I reviewed enabled left-right flips while top-bottom flips and angle augmentation were disabled. It couldn’t tell me the original orientation of every image. I would replay each reviewed frame upright and rotated, transform its annotations along with it and keep the detector fixed. So far the evidence suggests a difference in orientation between the tested configurations. I can’t put a number on its cost in missed detections.
 
 ## Follow the edges of the square
 
