@@ -2,7 +2,7 @@
 
 ## Context
 
-Reducing attention can change both the function and the cost of a detector. Training alone can move quality. We need a reproducible review of small-instance quality and device costs under multiple loads, even when a candidate stops early. Only synthetic summaries are available in this exercise.
+Reducing attention can change both the function and the cost of a detector. Training alone can move quality. In an earlier device study, extra training without any architectural change raised overall average precision and lowered average precision on small objects. We need a reproducible review of small-instance quality and device costs under multiple loads, even when a candidate stops early. Only synthetic summaries are available in this exercise.
 
 ## Decision Drivers
 

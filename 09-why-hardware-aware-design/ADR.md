@@ -13,13 +13,14 @@ Preserve logical values, detect stride errors early, keep comparable timing pair
 | Option | Benefit | Cost or risk |
 | --- | --- | --- |
 | Always read packed output | Straightforward indexing and a stable reference | May pay for repacking on every frame |
+| Bind native output alone | Would isolate the effect of the output change | In a device trial the raw codes were all zero while run time and box count looked normal |
 | Always read directly after synchronization | May reduce processing at the interface | Depends on actual layout and can increase latency at some loads |
 | Qualify direct access per schedule | Keeps gains where supported and preserves a fallback | Requires paired trials, two maintained readers and a policy for uncovered loads |
 
 ## Decision and rationale
 
-Choose per schedule. Treat input synchronization and direct output access as one change. Check the logical payload before timing. Compare matched runs in both execution orders. A higher unrestricted completion rate earns review only where the mean scheduled p95 also holds or improves. The synthetic sparse case shows why one global switch would be risky.
+Choose per schedule. Qualify the input handoff first, then add direct output access and time the two as one change. The output-only combination failed its payload check in an earlier device trial, so it stays out of the timing comparison. Check the logical payload before timing. Compare matched runs in both execution orders. A higher unrestricted completion rate earns review only where the mean scheduled p95 also holds or improves. The synthetic sparse case shows why one global switch would be risky.
 
 ## Consequences
 
-The extra reader and repeated checks increase maintenance work. A layout mismatch blocks the change even when throughput rises. Keep the packed path for unknown schedules, incomplete evidence or regressions. Requalify on changes to model output type, stride, synchronization, queue depth or schedule. Separate the two interventions experimentally before assigning either one credit.
+The extra reader and repeated checks increase maintenance work. A layout mismatch blocks the change even when throughput rises. Keep the packed path for unknown schedules, incomplete evidence or regressions. Requalify on changes to model output type, stride, synchronization, queue depth or schedule. The output-only trial failed its payload check and left no valid timing for that change alone. Assign neither intervention a separate share of the gain. Reconsider the output-only combination if its payload check passes on a later runtime.

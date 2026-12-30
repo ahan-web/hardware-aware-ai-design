@@ -40,4 +40,6 @@ python3 -B src/check_parity.py --fault padding
 - Right grouping the three products changes one score by 1.1920929e-07, within tolerance. For proposal 1, (4 + -4) + c preserves c, while 4 + (-4 + c) rounds to 0.75 for c = 0.7500001192092896. Proposal 0 scores 0.7500000596046448. It now wins suppression. Rank, NMS and operating lists all change.
 - Ignoring top padding changes restored coordinates by one pixel. Raw outputs and selected indices still match.
 
+The test suite also puts the SiLU graph on both sides. That comparison reports no failures because the reference repeats the mistake. Restoring the Identity graph as the reference exposes the activation mismatch.
+
 All numbers come from this fixture. Passing covers these inputs only. Real export work also needs the exact saved architecture, buffers and parameter values, fixed preprocessing, a broader corpus and a separate device precision check.

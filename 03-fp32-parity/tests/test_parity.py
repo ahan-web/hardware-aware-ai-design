@@ -28,6 +28,13 @@ class ParityTests(unittest.TestCase):
         self.assertIn("operating mismatch", errors)
         self.assertNotIn("weight mismatch", errors)
 
+    def test_self_check_hides_a_shared_mistake(self):
+        rebuilt = {**self.cfg["candidate"], "activation": "SiLU"}
+        shared = {**self.cfg, "reference": rebuilt, "candidate": rebuilt}
+        self.assertEqual(compare(shared)[0], [])
+        against_saved = {**self.cfg, "candidate": rebuilt}
+        self.assertIn("activation mismatch", compare(against_saved)[0])
+
     def test_structure_checked_even_when_values_match(self):
         for row in self.cfg["inputs"]:
             row["features"] = [[0, 0, 0], [0, 0, 0]]
