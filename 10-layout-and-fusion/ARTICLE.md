@@ -89,3 +89,13 @@ The next time a packing row disappears, start with the second value of the first
 [Unit tests](tests/test_trace_layout.py)
 
 [Design decision](ADR.md)
+
+## Source Code & Tests
+
+[C11 Implementation](https://github.com/ahan-web/hardware-aware-ai-design/blob/d6df4c4842c6eaac6aeaa99ef45ff00ab482e0c4/10-layout-and-fusion/src/layout.c)
+
+[C11 Unit Tests](https://github.com/ahan-web/hardware-aware-ai-design/blob/d6df4c4842c6eaac6aeaa99ef45ff00ab482e0c4/10-layout-and-fusion/tests/test_layout.c)
+
+[Python Reference Implementation](https://github.com/ahan-web/hardware-aware-ai-design/blob/d6df4c4842c6eaac6aeaa99ef45ff00ab482e0c4/10-layout-and-fusion/src/trace_layout.py)
+
+[Build & Run Instructions](https://github.com/ahan-web/hardware-aware-ai-design/blob/d6df4c4842c6eaac6aeaa99ef45ff00ab482e0c4/10-layout-and-fusion/README.md#c11-host-exercise)

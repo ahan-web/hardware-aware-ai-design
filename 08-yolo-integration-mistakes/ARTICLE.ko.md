@@ -93,3 +93,13 @@
 [경계 조건 테스트](https://github.com/ahan-web/hardware-aware-ai-design/blob/4cf7b72df5377883df5e31dcc296ca4350706525/08-yolo-integration-mistakes/tests/test_trace_candidates.py)
 
 [설계 결정 기록](https://github.com/ahan-web/hardware-aware-ai-design/blob/4cf7b72df5377883df5e31dcc296ca4350706525/08-yolo-integration-mistakes/ADR.md)
+
+## 소스 코드 및 테스트
+
+[C11 구현](https://github.com/ahan-web/hardware-aware-ai-design/blob/d6df4c4842c6eaac6aeaa99ef45ff00ab482e0c4/08-yolo-integration-mistakes/src/replay.c)
+
+[C11 단위 테스트](https://github.com/ahan-web/hardware-aware-ai-design/blob/d6df4c4842c6eaac6aeaa99ef45ff00ab482e0c4/08-yolo-integration-mistakes/tests/test_replay.c)
+
+[Python 참조 구현](https://github.com/ahan-web/hardware-aware-ai-design/blob/d6df4c4842c6eaac6aeaa99ef45ff00ab482e0c4/08-yolo-integration-mistakes/src/trace_candidates.py)
+
+[빌드 및 실행 방법](https://github.com/ahan-web/hardware-aware-ai-design/blob/d6df4c4842c6eaac6aeaa99ef45ff00ab482e0c4/08-yolo-integration-mistakes/README.md#c11-host-exercise)

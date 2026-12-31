@@ -87,3 +87,13 @@ ID 0에서 보드가 기록한 화면 표시 시각은 106밀리초입니다. �
 [설계 결정 기록](https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/05-frame-timeline/ADR.md)
 
 [합성 입력](https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/05-frame-timeline/fixtures/timeline.json)
+
+## 소스 코드 및 테스트
+
+[C11 구현](https://github.com/ahan-web/hardware-aware-ai-design/blob/d6df4c4842c6eaac6aeaa99ef45ff00ab482e0c4/05-frame-timeline/src/timeline.c)
+
+[C11 단위 테스트](https://github.com/ahan-web/hardware-aware-ai-design/blob/d6df4c4842c6eaac6aeaa99ef45ff00ab482e0c4/05-frame-timeline/tests/test_timeline.c)
+
+[Python 참조 구현](https://github.com/ahan-web/hardware-aware-ai-design/blob/d6df4c4842c6eaac6aeaa99ef45ff00ab482e0c4/05-frame-timeline/src/frame_timeline.py)
+
+[빌드 및 실행 방법](https://github.com/ahan-web/hardware-aware-ai-design/blob/d6df4c4842c6eaac6aeaa99ef45ff00ab482e0c4/05-frame-timeline/README.md#c11-host-exercise)

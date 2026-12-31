@@ -79,3 +79,13 @@
 [경계 조건 테스트](https://github.com/ahan-web/hardware-aware-ai-design/blob/4cf7b72df5377883df5e31dcc296ca4350706525/12-camera-input-geometry/tests/test_check_frame.py)
 
 [설계 결정 기록](https://github.com/ahan-web/hardware-aware-ai-design/blob/4cf7b72df5377883df5e31dcc296ca4350706525/12-camera-input-geometry/ADR.md)
+
+## 소스 코드 및 테스트
+
+[C11 구현](https://github.com/ahan-web/hardware-aware-ai-design/blob/d6df4c4842c6eaac6aeaa99ef45ff00ab482e0c4/12-camera-input-geometry/src/geometry.c)
+
+[C11 단위 테스트](https://github.com/ahan-web/hardware-aware-ai-design/blob/d6df4c4842c6eaac6aeaa99ef45ff00ab482e0c4/12-camera-input-geometry/tests/test_geometry.c)
+
+[Python 참조 구현](https://github.com/ahan-web/hardware-aware-ai-design/blob/d6df4c4842c6eaac6aeaa99ef45ff00ab482e0c4/12-camera-input-geometry/src/check_frame.py)
+
+[빌드 및 실행 방법](https://github.com/ahan-web/hardware-aware-ai-design/blob/d6df4c4842c6eaac6aeaa99ef45ff00ab482e0c4/12-camera-input-geometry/README.md#c11-host-exercise)

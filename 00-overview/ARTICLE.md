@@ -94,3 +94,11 @@ That last result changes what I would put in a training proposal. Along with the
 10. [Did Fusion Remove the Write?](../10-layout-and-fusion/ARTICLE.md) · [Exercise folder](../10-layout-and-fusion/)
 11. [From a Hot Stage to a Repeatable Design Decision](../11-profile-to-replay/ARTICLE.md) · [Exercise folder](../11-profile-to-replay/)
 12. [Can a Perfect Box Hide a Distorted Camera Input?](../12-camera-input-geometry/ARTICLE.md) · [Exercise folder](../12-camera-input-geometry/)
+
+## Source Code & Tests
+
+[C11 Source & Test Index](https://github.com/ahan-web/hardware-aware-ai-design/blob/d6df4c4842c6eaac6aeaa99ef45ff00ab482e0c4/README.md#choose-an-investigation)
+
+[Run All C11 Checks](https://github.com/ahan-web/hardware-aware-ai-design/blob/d6df4c4842c6eaac6aeaa99ef45ff00ab482e0c4/check-c.sh)
+
+[Python Exercise Guide](https://github.com/ahan-web/hardware-aware-ai-design/blob/d6df4c4842c6eaac6aeaa99ef45ff00ab482e0c4/README.md#run-and-test)

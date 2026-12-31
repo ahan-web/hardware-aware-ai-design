@@ -94,3 +94,11 @@
 10. [연산을 융합하면 중간 쓰기도 사라질까?](../10-layout-and-fusion/ARTICLE.ko.md) · [실습 폴더](../10-layout-and-fusion/)
 11. [프로파일로 변경 대상을 고르고 설계 판단을 재현하는 법](../11-profile-to-replay/ARTICLE.ko.md) · [실습 폴더](../11-profile-to-replay/)
 12. [박스 좌표가 정확해도 모델이 보는 영상은 왜 달라질까?](../12-camera-input-geometry/ARTICLE.ko.md) · [실습 폴더](../12-camera-input-geometry/)
+
+## 소스 코드 및 테스트
+
+[C11 소스 및 테스트 색인](https://github.com/ahan-web/hardware-aware-ai-design/blob/d6df4c4842c6eaac6aeaa99ef45ff00ab482e0c4/README.md#choose-an-investigation)
+
+[C11 일괄 검증 도구](https://github.com/ahan-web/hardware-aware-ai-design/blob/d6df4c4842c6eaac6aeaa99ef45ff00ab482e0c4/check-c.sh)
+
+[Python 실습 안내](https://github.com/ahan-web/hardware-aware-ai-design/blob/d6df4c4842c6eaac6aeaa99ef45ff00ab482e0c4/README.md#run-and-test)

@@ -81,3 +81,13 @@
 [설계 결정 기록](https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/04-rknn-output-contract/ADR.md)
 
 [합성 입력](https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/04-rknn-output-contract/fixtures/outputs.json)
+
+## 소스 코드 및 테스트
+
+[C11 구현](https://github.com/ahan-web/hardware-aware-ai-design/blob/d6df4c4842c6eaac6aeaa99ef45ff00ab482e0c4/04-rknn-output-contract/src/outputs.c)
+
+[C11 단위 테스트](https://github.com/ahan-web/hardware-aware-ai-design/blob/d6df4c4842c6eaac6aeaa99ef45ff00ab482e0c4/04-rknn-output-contract/tests/test_outputs.c)
+
+[Python 참조 구현](https://github.com/ahan-web/hardware-aware-ai-design/blob/d6df4c4842c6eaac6aeaa99ef45ff00ab482e0c4/04-rknn-output-contract/src/inspect_outputs.py)
+
+[빌드 및 실행 방법](https://github.com/ahan-web/hardware-aware-ai-design/blob/d6df4c4842c6eaac6aeaa99ef45ff00ab482e0c4/04-rknn-output-contract/README.md#c11-host-exercise)

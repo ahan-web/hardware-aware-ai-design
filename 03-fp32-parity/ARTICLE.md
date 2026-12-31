@@ -95,3 +95,13 @@ https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313
 https://github.com/ahan-web/hardware-aware-ai-design/blob/4f2c75ce8a77906ee18928dec66b19ccb139d130/03-fp32-parity/tests/test_parity.py
 
 https://github.com/ahan-web/hardware-aware-ai-design/blob/4f2c75ce8a77906ee18928dec66b19ccb139d130/03-fp32-parity/ADR.md
+
+## Source Code & Tests
+
+[C11 Implementation](https://github.com/ahan-web/hardware-aware-ai-design/blob/d6df4c4842c6eaac6aeaa99ef45ff00ab482e0c4/03-fp32-parity/src/parity.c)
+
+[C11 Unit Tests](https://github.com/ahan-web/hardware-aware-ai-design/blob/d6df4c4842c6eaac6aeaa99ef45ff00ab482e0c4/03-fp32-parity/tests/test_parity.c)
+
+[Python Reference Implementation](https://github.com/ahan-web/hardware-aware-ai-design/blob/d6df4c4842c6eaac6aeaa99ef45ff00ab482e0c4/03-fp32-parity/src/check_parity.py)
+
+[Build & Run Instructions](https://github.com/ahan-web/hardware-aware-ai-design/blob/d6df4c4842c6eaac6aeaa99ef45ff00ab482e0c4/03-fp32-parity/README.md#c11-host-exercise)

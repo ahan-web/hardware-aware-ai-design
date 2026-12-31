@@ -93,3 +93,13 @@ At the same 0.5 score cutoff, both single-switch runs lose g2. With top-1 alone,
 [Boundary tests](https://github.com/ahan-web/hardware-aware-ai-design/blob/4cf7b72df5377883df5e31dcc296ca4350706525/08-yolo-integration-mistakes/tests/test_trace_candidates.py)
 
 [Design decision](https://github.com/ahan-web/hardware-aware-ai-design/blob/4cf7b72df5377883df5e31dcc296ca4350706525/08-yolo-integration-mistakes/ADR.md)
+
+## Source Code & Tests
+
+[C11 Implementation](https://github.com/ahan-web/hardware-aware-ai-design/blob/d6df4c4842c6eaac6aeaa99ef45ff00ab482e0c4/08-yolo-integration-mistakes/src/replay.c)
+
+[C11 Unit Tests](https://github.com/ahan-web/hardware-aware-ai-design/blob/d6df4c4842c6eaac6aeaa99ef45ff00ab482e0c4/08-yolo-integration-mistakes/tests/test_replay.c)
+
+[Python Reference Implementation](https://github.com/ahan-web/hardware-aware-ai-design/blob/d6df4c4842c6eaac6aeaa99ef45ff00ab482e0c4/08-yolo-integration-mistakes/src/trace_candidates.py)
+
+[Build & Run Instructions](https://github.com/ahan-web/hardware-aware-ai-design/blob/d6df4c4842c6eaac6aeaa99ef45ff00ab482e0c4/08-yolo-integration-mistakes/README.md#c11-host-exercise)

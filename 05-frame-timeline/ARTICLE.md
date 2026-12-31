@@ -87,3 +87,13 @@ My first request when someone brings a promising frame rate is a short stretch o
 [Decision record](https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/05-frame-timeline/ADR.md)
 
 [Synthetic input](https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/05-frame-timeline/fixtures/timeline.json)
+
+## Source Code & Tests
+
+[C11 Implementation](https://github.com/ahan-web/hardware-aware-ai-design/blob/d6df4c4842c6eaac6aeaa99ef45ff00ab482e0c4/05-frame-timeline/src/timeline.c)
+
+[C11 Unit Tests](https://github.com/ahan-web/hardware-aware-ai-design/blob/d6df4c4842c6eaac6aeaa99ef45ff00ab482e0c4/05-frame-timeline/tests/test_timeline.c)
+
+[Python Reference Implementation](https://github.com/ahan-web/hardware-aware-ai-design/blob/d6df4c4842c6eaac6aeaa99ef45ff00ab482e0c4/05-frame-timeline/src/frame_timeline.py)
+
+[Build & Run Instructions](https://github.com/ahan-web/hardware-aware-ai-design/blob/d6df4c4842c6eaac6aeaa99ef45ff00ab482e0c4/05-frame-timeline/README.md#c11-host-exercise)

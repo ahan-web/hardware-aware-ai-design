@@ -87,3 +87,13 @@ https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313
 https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/02-yolo-training-audit/tests/test_audit.py
 
 https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/02-yolo-training-audit/ADR.md
+
+## Source Code & Tests
+
+[C11 Implementation](https://github.com/ahan-web/hardware-aware-ai-design/blob/d6df4c4842c6eaac6aeaa99ef45ff00ab482e0c4/02-yolo-training-audit/src/tiles.c)
+
+[C11 Unit Tests](https://github.com/ahan-web/hardware-aware-ai-design/blob/d6df4c4842c6eaac6aeaa99ef45ff00ab482e0c4/02-yolo-training-audit/tests/test_tiles.c)
+
+[Python Reference Implementation](https://github.com/ahan-web/hardware-aware-ai-design/blob/d6df4c4842c6eaac6aeaa99ef45ff00ab482e0c4/02-yolo-training-audit/src/paired_eval.py) · [Data Split Check](https://github.com/ahan-web/hardware-aware-ai-design/blob/d6df4c4842c6eaac6aeaa99ef45ff00ab482e0c4/02-yolo-training-audit/src/check_split.py)
+
+[Build & Run Instructions](https://github.com/ahan-web/hardware-aware-ai-design/blob/d6df4c4842c6eaac6aeaa99ef45ff00ab482e0c4/02-yolo-training-audit/README.md#c11-host-exercise)

@@ -85,3 +85,13 @@ RK3588에서 YOLO를 실행할 때의 메모리 배치를 살펴본 뒤 이 예�
 [합성 입력](https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/06-memory-evidence/fixtures/profile.csv)
 
 [할당 기록](https://github.com/ahan-web/hardware-aware-ai-design/blob/230543908d9ec8d9e81313ef7852b32047ad1ee3/06-memory-evidence/fixtures/allocations.csv)
+
+## 소스 코드 및 테스트
+
+[C11 구현](https://github.com/ahan-web/hardware-aware-ai-design/blob/d6df4c4842c6eaac6aeaa99ef45ff00ab482e0c4/06-memory-evidence/src/lifetime.c)
+
+[C11 단위 테스트](https://github.com/ahan-web/hardware-aware-ai-design/blob/d6df4c4842c6eaac6aeaa99ef45ff00ab482e0c4/06-memory-evidence/tests/test_lifetime.c)
+
+[Python 참조 구현](https://github.com/ahan-web/hardware-aware-ai-design/blob/d6df4c4842c6eaac6aeaa99ef45ff00ab482e0c4/06-memory-evidence/src/tensor_lifetime.py)
+
+[빌드 및 실행 방법](https://github.com/ahan-web/hardware-aware-ai-design/blob/d6df4c4842c6eaac6aeaa99ef45ff00ab482e0c4/06-memory-evidence/README.md#c11-host-exercise)

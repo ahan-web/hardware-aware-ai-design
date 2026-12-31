@@ -93,3 +93,13 @@ The result that stayed with me was the extra wait on the lighter schedule. It ga
 [Reader and timing tests](https://github.com/ahan-web/hardware-aware-ai-design/blob/4f2c75ce8a77906ee18928dec66b19ccb139d130/09-why-hardware-aware-design/tests/test_compare_paths.py)
 
 [Design decision](https://github.com/ahan-web/hardware-aware-ai-design/blob/4f2c75ce8a77906ee18928dec66b19ccb139d130/09-why-hardware-aware-design/ADR.md)
+
+## Source Code & Tests
+
+[C11 Implementation](https://github.com/ahan-web/hardware-aware-ai-design/blob/d6df4c4842c6eaac6aeaa99ef45ff00ab482e0c4/09-why-hardware-aware-design/src/paths.c)
+
+[C11 Unit Tests](https://github.com/ahan-web/hardware-aware-ai-design/blob/d6df4c4842c6eaac6aeaa99ef45ff00ab482e0c4/09-why-hardware-aware-design/tests/test_paths.c)
+
+[Python Reference Implementation](https://github.com/ahan-web/hardware-aware-ai-design/blob/d6df4c4842c6eaac6aeaa99ef45ff00ab482e0c4/09-why-hardware-aware-design/src/compare_paths.py)
+
+[Build & Run Instructions](https://github.com/ahan-web/hardware-aware-ai-design/blob/d6df4c4842c6eaac6aeaa99ef45ff00ab482e0c4/09-why-hardware-aware-design/README.md#c11-host-exercise)

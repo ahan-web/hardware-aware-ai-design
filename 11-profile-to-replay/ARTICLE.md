@@ -95,3 +95,13 @@ Hand the next reviewer the plan, inputs, builds, commands, results and one repro
 [Unit tests](tests/test_review.py)
 
 [Design decision](ADR.md)
+
+## Source Code & Tests
+
+[C11 Implementation](https://github.com/ahan-web/hardware-aware-ai-design/blob/d6df4c4842c6eaac6aeaa99ef45ff00ab482e0c4/11-profile-to-replay/src/review.c)
+
+[C11 Unit Tests](https://github.com/ahan-web/hardware-aware-ai-design/blob/d6df4c4842c6eaac6aeaa99ef45ff00ab482e0c4/11-profile-to-replay/tests/test_review.c)
+
+[Python Reference Implementation](https://github.com/ahan-web/hardware-aware-ai-design/blob/d6df4c4842c6eaac6aeaa99ef45ff00ab482e0c4/11-profile-to-replay/src/review.py)
+
+[Build & Run Instructions](https://github.com/ahan-web/hardware-aware-ai-design/blob/d6df4c4842c6eaac6aeaa99ef45ff00ab482e0c4/11-profile-to-replay/README.md#c11-host-exercise)

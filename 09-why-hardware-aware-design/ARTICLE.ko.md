@@ -93,3 +93,13 @@ steady 일정에서 밀집 배열을 읽을 때의 백분위수는 51밀리초�
 [출력 읽기와 시간 측정 테스트](https://github.com/ahan-web/hardware-aware-ai-design/blob/4f2c75ce8a77906ee18928dec66b19ccb139d130/09-why-hardware-aware-design/tests/test_compare_paths.py)
 
 [설계 결정 기록](https://github.com/ahan-web/hardware-aware-ai-design/blob/4f2c75ce8a77906ee18928dec66b19ccb139d130/09-why-hardware-aware-design/ADR.md)
+
+## 소스 코드 및 테스트
+
+[C11 구현](https://github.com/ahan-web/hardware-aware-ai-design/blob/d6df4c4842c6eaac6aeaa99ef45ff00ab482e0c4/09-why-hardware-aware-design/src/paths.c)
+
+[C11 단위 테스트](https://github.com/ahan-web/hardware-aware-ai-design/blob/d6df4c4842c6eaac6aeaa99ef45ff00ab482e0c4/09-why-hardware-aware-design/tests/test_paths.c)
+
+[Python 참조 구현](https://github.com/ahan-web/hardware-aware-ai-design/blob/d6df4c4842c6eaac6aeaa99ef45ff00ab482e0c4/09-why-hardware-aware-design/src/compare_paths.py)
+
+[빌드 및 실행 방법](https://github.com/ahan-web/hardware-aware-ai-design/blob/d6df4c4842c6eaac6aeaa99ef45ff00ab482e0c4/09-why-hardware-aware-design/README.md#c11-host-exercise)
