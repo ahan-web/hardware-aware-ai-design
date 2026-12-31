@@ -2,6 +2,26 @@
 
 [English article](ARTICLE.md) · [한국어 아티클](ARTICLE.ko.md) · [Cover](cover.png)
 
+## C11 host exercise
+
+[Implementation](src/replay.c) · [Typed records](src/replay.h) · [Tests](tests/test_replay.c)
+
+Run here with a C11 compiler and the math library. The C replay embeds the same 6 by 3 BGR grid and three proposals as the Python example. Follow p/B through both policies. Its miss disappears in multi mode while the A false positive remains. The C results match both rows of the table below. The default and tests exit 0. `--fault` drops padding during inversion and fails the coordinate check.
+
+The tests also cover channel order, stride, rounded geometry, threshold equality and unknown review. C uses a fixed canvas for pixel probes, two classes and up to three truths per class. A single flag marks unavailable labels or review. Scores come from the fixture independently of the pixels.
+
+```sh
+cc -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Isrc src/*.c -lm -o /tmp/hwai01
+/tmp/hwai01
+rc=0
+/tmp/hwai01 --fault || rc=$?
+test "$rc" -eq 1
+cc -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Isrc -DLAB_NO_MAIN src/*.c tests/*.c -lm -o /tmp/hwai01-test
+/tmp/hwai01-test
+```
+
+## Python exercise
+
 Can a high score vanish before suppression? Follow one synthetic frame from BGR bytes to a class-specific error table. Run in this directory on a CPU with Python 3.10+ and its standard library. Nothing is downloaded or written.
 
 ## Replay

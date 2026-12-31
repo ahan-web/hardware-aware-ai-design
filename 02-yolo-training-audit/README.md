@@ -2,6 +2,26 @@
 
 [English article](ARTICLE.md) · [한국어 아티클](ARTICLE.ko.md) · [Cover](cover.png)
 
+## C11 host exercise
+
+[Implementation](src/tiles.c) · [Typed records](src/tiles.h) · [Tests](tests/test_tiles.c)
+
+Run here with a C11 compiler and the math library. C freezes the seed-731 inputs as 52 initial coefficients, per-tile noise masks and seven epoch permutations. It renders the tiles and runs both 112-update fits from scratch. Compare the 36 reviewed window rows and six summary rows with Python `--details` below. AP uses the full ranking. At the 0.65 cutoff A gains two hits at unchanged AP while B loses one. The default and tests exit 0. `--fault` reuses a training scene in evaluation and stops before fitting.
+
+C expects eight training rows followed by ten evaluation rows. Each class has one prediction per disjoint tile, so a matching tile has IoU 1 and all other tiles have IoU 0. Python also handles arbitrary proposal boxes and regenerates random inputs. Both exercises use a synthetic classifier with fixed windows.
+
+```sh
+cc -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Isrc src/*.c -lm -o /tmp/hwai02
+/tmp/hwai02
+rc=0
+/tmp/hwai02 --fault || rc=$?
+test "$rc" -eq 1
+cc -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Isrc -DLAB_NO_MAIN src/*.c tests/*.c -lm -o /tmp/hwai02-test
+/tmp/hwai02-test
+```
+
+## Python exercise
+
 What changes when two training tiles move from B to A? Run this independent CPU exercise from this directory with Python 3.10+ and the standard library. The recorded run used Python 3.12.3. There are no downloads or output files. This is a fixed-window logistic regression proxy for a training audit. No YOLO model, camera data or accelerator is involved.
 
 ## Reproduce

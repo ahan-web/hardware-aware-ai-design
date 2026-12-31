@@ -2,6 +2,30 @@
 
 [English article](ARTICLE.md) · [한국어 아티클](ARTICLE.ko.md) · [Cover](cover.png)
 
+## C11 host exercise
+
+[Source](src/paths.c) · [Types](src/paths.h) · [Tests](tests/test_paths.c)
+
+Compare logical row bytes before evaluating paired timings. With 20 samples per run, the second largest value gives the nearest-rank p95 even when the two largest tie.
+
+Run from this directory with a C11 compiler. The tests exit 0 on success.
+
+```sh
+cc -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Isrc src/*.c -lm -o /tmp/hwai09_paths
+/tmp/hwai09_paths
+rc=0
+/tmp/hwai09_paths --fault || rc=$?
+test "$rc" -eq 1
+cc -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Isrc -DLAB_NO_MAIN src/*.c tests/*.c -lm -o /tmp/hwai09_paths_test
+/tmp/hwai09_paths_test
+```
+
+Expect `REVIEW direct` for steady (52 to 48 ms, exit 0). With `--fault`, sparse regresses from 40 to 48 ms and keeps packed output (exit 1). Both show 35 to 38 open fps.
+
+C uses typed copies of both synthetic frames and all twelve runs. The tests cover both Python schedules and the stride-3 mismatch at frame 0, row 1. The 3 × 3 byte planes, five-byte storage stride and four-second windows are fixed. Use Python for JSON edits. These calculations do not measure a device.
+
+## Python exercise
+
 Can a faster I/O path replace the current one at a particular load? First verify the logical output bytes. Then separate the unrestricted completion rate from the time a scheduled frame waits for a detection.
 
 ## Reproduce

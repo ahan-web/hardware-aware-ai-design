@@ -2,6 +2,26 @@
 
 [English article](ARTICLE.md) · [한국어 아티클](ARTICLE.ko.md) · [Cover](cover.png)
 
+## C11 host exercise
+
+[Implementation](src/outputs.c) · [Typed records](src/outputs.h) · [Tests](tests/test_outputs.c)
+
+Run here with binary32 float and the math library. C checks each buffer against a separate metadata contract immediately before decoding that buffer. The default split case gives a maximum score error of 0.00140625 with no changed decisions. The default and tests exit 0. `--fault` uses the packed codes and step of 4. All four scores become zero and each class loses one passing score.
+
+Tests cover the Python cases below, including a missing request for the unknown case and a threshold flip inside tolerance. C stores codes in wider signed fields to catch out-of-range inputs. It uses fixed typed buffers and omits JSON parsing and runtime integration.
+
+```sh
+cc -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Isrc src/*.c -lm -o /tmp/hwai04
+/tmp/hwai04
+rc=0
+/tmp/hwai04 --fault || rc=$?
+test "$rc" -eq 1
+cc -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Isrc -DLAB_NO_MAIN src/*.c tests/*.c -lm -o /tmp/hwai04-test
+/tmp/hwai04-test
+```
+
+## Python exercise
+
 Can a detector lose every positive score while keeping every box coordinate? Compare raw codes, metadata and threshold decisions against the same independent floating reference.
 
 ## Reproduce

@@ -2,6 +2,30 @@
 
 [English article](ARTICLE.md) · [한국어 아티클](ARTICLE.ko.md) · [Cover](cover.png)
 
+## C11 host exercise
+
+[Source](src/geometry.c) · [Types](src/geometry.h) · [Tests](tests/test_geometry.c)
+
+Compare two resize passes with one at fixed geometry, then change the fit. A good box round trip can hide different model pixels.
+
+Run from this directory with a C11 compiler. The tests exit 0 on success.
+
+```sh
+cc -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Isrc src/*.c -lm -o /tmp/hwai12_geometry
+/tmp/hwai12_geometry
+rc=0
+/tmp/hwai12_geometry --fault || rc=$?
+test "$rc" -eq 1
+cc -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Isrc -DLAB_NO_MAIN src/*.c tests/*.c -lm -o /tmp/hwai12_geometry_test
+/tmp/hwai12_geometry_test
+```
+
+Expect 140.9375 and 240 at (2, 5) and two correct inverses (exit 0). With `--fault`, applying the other fit's inverse to the tall box returns vertical edges 1.5 and 10.5 (exit 1).
+
+C builds the same synthetic grayscale frame as Python. The tests check orientation, projected boxes, edge samples, the wrong inverse and padding. Each image holds up to 24 × 24 double samples. Fit rejects empty content. The sampler uses half-pixel centers. As in Python, dimensions round to even at exact ties after floating-point scaling. A computed value just below 7.5 rounds to 7. Actual camera scalers can differ.
+
+## Python exercise
+
 This host exercise separates orientation, interpolation and box coordinates. It uses a synthetic grayscale frame with four distinct corner marks. No camera, trained model or image library is required.
 
 ## Reproduce

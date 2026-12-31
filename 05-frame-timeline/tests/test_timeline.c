@@ -1,0 +1,75 @@
+#include "timeline.h"
+#include <assert.h>
+
+int main(void)
+{
+    Trace t = schedule();
+    assert(t.rows[0].ms[RESERVE] == -67 && t.rows[30].ms[DONE] == 2024);
+    Report r = audit(&t);
+    assert(!r.issues && r.arrivals == 30 && r.completed == 30 && r.both == 29);
+    assert(r.n_in == 1 && r.incoming[0] == -1 && r.n_out == 1 && r.outgoing[0] == 29);
+    assert(r.displays == 30 && r.receipts == 30 && r.bins[0] == 15 && r.bins[1] == 15);
+    assert(r.samples == 30 && r.reserve_p95 == 91 && r.camera_p95 == 85);
+    t.deadline_ms = 91;
+    assert(!audit(&t).issues);
+    t = schedule();
+    t.rows[14].ms[DONE] = 1000;
+    t.rows[14].ms[DISPLAY] = 1015;
+    t.rows[14].ms[RECEIVE] = 6030;
+    r = audit(&t);
+    assert(r.issues == SHORT && r.bins[0] == 14 && r.bins[1] == 16);
+    t = schedule();
+    t.rows[30].ms[COLLECT] = 1990;
+    t.rows[30].ms[DONE] = 2000;
+    r = audit(&t);
+    assert(!r.issues && r.n_out == 1 && r.outgoing[0] == 29);
+    t = schedule();
+    assert(delay_fetch(&t.rows[8],95));
+    r = audit(&t);
+    assert(r.issues == LATE && r.late_id == 7 && r.late_ms == 186 && r.reserve_p95 == 91);
+    t = schedule();
+    t.rows[4].id = 2;
+    r = audit(&t);
+    assert(r.issues == DUPLICATE && r.id == 2);
+    t = schedule();
+    t.rows[5].ms[COLLECT] = 285;
+    r = audit(&t);
+    assert(r.issues == REVERSE && r.id == 4 && r.event == COLLECT);
+    t = schedule();
+    t.rows[9].ms[RECEIVE] = MISSING;
+    r = audit(&t);
+    assert(r.issues == ABSENT && r.event == RECEIVE && r.id == 8);
+    assert(r.displays == 30 && r.receipts == 29);
+    t.rows[9].ms[DISPLAY] = MISSING;
+    r = audit(&t);
+    assert(r.issues == ABSENT && r.event == DISPLAY && r.id == 8);
+    int32_t fetch = t.rows[9].ms[FETCH];
+    assert(!delay_fetch(&t.rows[9],95) && t.rows[9].ms[FETCH] == fetch);
+    t.rows[9].ms[RECEIVE] = t.offset_ms + t.rows[9].ms[DONE] - 1;
+    r = audit(&t);
+    assert(r.issues == REVERSE && r.event == RECEIVE);
+    t = schedule();
+    assert(!delay_fetch(&t.rows[9],INT32_MAX) && t.rows[9].ms[FETCH] == fetch);
+    t = schedule();
+    t.rows[10].ms[DONE] = t.rows[10].ms[DISPLAY] = t.rows[10].ms[RECEIVE] = MISSING;
+    r = audit(&t);
+    assert(r.issues == (ABSENT|SHORT) && r.event == DONE && r.id == 9);
+    assert(r.n_out == 1 && r.outgoing[0] == 29 && r.samples == 29);
+    t = schedule();
+    t.rows[4].ms[CAMERA] = MISSING;
+    r = audit(&t);
+    assert(r.issues == PARTIAL && r.event == CAMERA && r.id == 3);
+    t = schedule();
+    t.offset_ms = MISSING;
+    assert(audit(&t).issues == CLOCK);
+    t.offset_ms = 5016;
+    r = audit(&t);
+    assert(r.issues == REVERSE && r.event == RECEIVE);
+    t = schedule();
+    --t.count;
+    assert(audit(&t).issues & IDS);
+    t.count = 0;
+    r = audit(&t);
+    assert(!r.samples && r.reserve_p95 == -1 && r.camera_p95 == -1);
+    return 0;
+}

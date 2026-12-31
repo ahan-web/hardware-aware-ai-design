@@ -2,6 +2,26 @@
 
 [English article](ARTICLE.md) · [한국어 아티클](ARTICLE.ko.md) · [Cover](cover.png)
 
+## C11 host exercise
+
+[Implementation](src/parity.c) · [Typed records](src/parity.h) · [Tests](tests/test_parity.c)
+
+Run here on a host with binary32 float, round-to-nearest-even and the math library. The default and tests exit 0. The three proposals and weights mirror the Python pair below. `--fault` regroups the dot product. The maximum score error is about 1.19e-7, within the 1e-6 limit, yet 0/A replaces 1/A. The program checks rank, NMS and operating selections separately.
+
+Tests cover all five Python faults, including an activation change invisible on zero features. The raw box branch passes its input through, so valid pairs have zero raw box error. The C graph rounds intermediate values explicitly and uses host arithmetic for exp and IoU. These checks cover the fixed synthetic graph only. Avoid fast-math optimizations.
+
+```sh
+cc -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Isrc src/*.c -lm -o /tmp/hwai03
+/tmp/hwai03
+rc=0
+/tmp/hwai03 --fault || rc=$?
+test "$rc" -eq 1
+cc -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Isrc -DLAB_NO_MAIN src/*.c tests/*.c -lm -o /tmp/hwai03-test
+/tmp/hwai03-test
+```
+
+## Python exercise
+
 Does restoring the same learned arrays preserve the decisions? Run this synthetic graph from this directory on a CPU with Python 3.10+ and the standard library. No model files, conversion tools or device are required.
 
 ## Reproduce

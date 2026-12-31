@@ -2,6 +2,30 @@
 
 [English article](ARTICLE.md) · [한국어 아티클](ARTICLE.ko.md) · [Cover](cover.png)
 
+## C11 host exercise
+
+[Source](src/ablation.c) · [Types](src/ablation.h) · [Tests](tests/test_ablation.c)
+
+Use the starting checkpoint for AP loss and the trained control for speed. One repeat can exceed a memory cap or fall below the required frame rate even when mean latency improves.
+
+Run from this directory with a C11 compiler. The tests exit 0 on success.
+
+```sh
+cc -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Isrc src/*.c -lm -o /tmp/hwai07_ablation
+/tmp/hwai07_ablation
+rc=0
+/tmp/hwai07_ablation --fault || rc=$?
+test "$rc" -eq 1
+cc -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Isrc -DLAB_NO_MAIN src/*.c tests/*.c -lm -o /tmp/hwai07_ablation_test
+/tmp/hwai07_ablation_test
+```
+
+Expect `ELIGIBLE` for narrow (exit 0). With `--fault`, omission improves both timings but loses 6 AP points overall and 11 on small objects (`REJECT`, exit 1).
+
+The C records store measurements in tenths for two repeats per load. The tests cover all five Python candidates, including the stopped, missing and early runs. The plan and IDs are compiled in. Use Python for CSV edits, decimal precision beyond tenths and field-level diagnostics. Neither version trains a model.
+
+## Python exercise
+
 Which candidates merit review when quality, latency and two memory budgets all matter? This host exercise consumes **invented summaries**. It does no training, conversion, inference or timing. All values, names and limits are original teaching examples.
 
 ## Reproduce

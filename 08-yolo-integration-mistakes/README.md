@@ -2,6 +2,30 @@
 
 [English article](ARTICLE.md) · [한국어 아티클](ARTICLE.ko.md) · [Cover](cover.png)
 
+## C11 host exercise
+
+[Source](src/replay.c) · [Types](src/replay.h) · [Tests](tests/test_replay.c)
+
+Trace every score through selection, cutoff, suppression and one-to-one matching. A box at exactly 0.5 IoU survives suppression and can still claim a target.
+
+Run from this directory with a C11 compiler. The tests exit 0 on success.
+
+```sh
+cc -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Isrc src/*.c -lm -o /tmp/hwai08_replay
+/tmp/hwai08_replay
+rc=0
+/tmp/hwai08_replay --fault || rc=$?
+test "$rc" -eq 1
+cc -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Isrc -DLAB_NO_MAIN src/*.c tests/*.c -lm -o /tmp/hwai08_replay_test
+/tmp/hwai08_replay_test
+```
+
+Expect g1 and g2 to match (exit 0). With `--fault`, cross-class suppression removes p/B behind p/A and g2 is missed (exit 1). Both runs also miss g3, which is outside this requirement.
+
+The C tests exercise all eight Python replay commands below, including the two-site edit. The trace follows score order. It uses five sites with up to two scores each, four targets, single-character IDs or suffixes and labels, and coordinates within ±1,000,000. Python reads editable JSON. Both versions start from synthetic decoded scores.
+
+## Python exercise
+
 Which rule first discarded a particular candidate? After checking label coverage, the exported graph, pixel transforms and inference outputs, hold those outputs fixed. This exercise isolates the fifth check, postprocessing. Every coordinate, label, ID and score in `fixtures/candidates.json` was invented for this one frame.
 
 ## Reproduce

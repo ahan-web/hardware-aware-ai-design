@@ -2,6 +2,26 @@
 
 [English article](ARTICLE.md) · [한국어 아티클](ARTICLE.ko.md) · [Cover](cover.png)
 
+## C11 host exercise
+
+[Implementation](src/timeline.c) · [Typed records](src/timeline.h) · [Tests](tests/test_timeline.c)
+
+Run here with a C11 compiler. C constructs the same 31 synthetic rows from the schedule below. The default and tests exit 0. Look for 30 completions, 29 paired IDs and a reservation p95 of 91 ms. `--fault` delays fetch and later events by 95 ms for ID 7. Both seconds still have 15 completions, but that ID takes 186 ms and fails its deadline.
+
+Tests cover all nine Python cases. C fixes the two-second window and 15 FPS target. Signed 32-bit millisecond stamps reserve INT32_MIN for missing events. Clock alignment and age calculations use 64 bits. The audit flags missing terminal events separately from incomplete instrumentation. The report retains the first missing terminal event and the last deadline miss on a completed audit. It measures no live device or network.
+
+```sh
+cc -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Isrc src/*.c -lm -o /tmp/hwai05
+/tmp/hwai05
+rc=0
+/tmp/hwai05 --fault || rc=$?
+test "$rc" -eq 1
+cc -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Isrc -DLAB_NO_MAIN src/*.c tests/*.c -lm -o /tmp/hwai05-test
+/tmp/hwai05-test
+```
+
+## Python exercise
+
 Count completions in a window, then follow each scheduled ID until it finishes. The two populations can differ even when their sizes agree.
 
 ## Reproduce

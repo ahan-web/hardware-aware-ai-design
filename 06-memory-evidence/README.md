@@ -2,6 +2,26 @@
 
 [English article](ARTICLE.md) · [한국어 아티클](ARTICLE.ko.md) · [Cover](cover.png)
 
+## C11 host exercise
+
+[Implementation](src/lifetime.c) · [Typed records](src/lifetime.h) · [Tests](tests/test_lifetime.c)
+
+Run here with a C11 compiler. The default and tests exit 0. Compare off, early and late using the same graph and mappings as the Python tables. All three give logical, live capacity and allocated peaks of 736, 640 and 1024 bytes. Moving A or C to the fast pool gives a 384-byte fast peak. `--fault` duplicates an allocation and fails before summation.
+
+The tests cover all six Python cases, distinguishing an unverified reservation or missing mapping from a duplicate. C uses typed records for up to four tensors and four blocks with 32-bit byte sizes and 64-bit totals. Aliases share capacity. The records contain no traffic or timing evidence, so transferred bytes stay unavailable.
+
+```sh
+cc -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Isrc src/*.c -lm -o /tmp/hwai06
+/tmp/hwai06
+rc=0
+/tmp/hwai06 --fault || rc=$?
+test "$rc" -eq 1
+cc -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Isrc -DLAB_NO_MAIN src/*.c tests/*.c -lm -o /tmp/hwai06-test
+/tmp/hwai06-test
+```
+
+## Python exercise
+
 How much storage is live when two tensors share a buffer? How much is allocated before its first use? Reconcile two independent synthetic tables before comparing placements.
 
 ## Reproduce

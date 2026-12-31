@@ -1,10 +1,10 @@
 # Hardware-Aware Object Detection on RK3588
 
-A small object disappears from the final list. Should you change the training data, the exported graph, the decoder or the model itself? These twelve independent Python exercises show how to isolate the cause before deciding whether to retrain.
+A small object disappears from the final list. Should you change the training data, the exported graph, the decoder or the model itself? These twelve independent exercises in C11 and Python show how to isolate the cause before deciding whether to retrain.
 
 The design questions come from work with YOLO and the RKNPU. **Every example uses synthetic inputs on a host CPU.** You can reproduce the checks without a board, weights, a camera or a conversion tool.
 
-The Python implementations and fixtures were written for these exercises. The converter and runtime used in the motivating hardware work are external tools. No SDK code, model artifacts or device traces are included.
+Use Python to edit the input files and inspect intermediate results. Use C11 to follow the same decisions through typed records, array indexing and explicit buffer limits. Both implementations and the fixtures were written for these exercises. The converter and runtime used in the motivating hardware work are external tools. No SDK code, model artifacts or device traces are included.
 
 ```text
 01 Frame and boxes -> 02 Training and evaluation -> 03 FP32 parity
@@ -41,6 +41,18 @@ The arrows show the order of investigation. Each folder has its own inputs and a
 
 [When should a miss trigger retraining?](00-overview/ADR.md) · [Layout decision](10-layout-and-fusion/ADR.md) · [Replay decision](11-profile-to-replay/ADR.md) · [Camera input decision](12-camera-input-geometry/ADR.md)
 
+## Run all twelve in C11
+
+From the repository root, run the [C11 checks](check-c.sh) with a POSIX shell, `mktemp -d` and a GCC- or Clang-compatible C11 compiler available as `cc` with the standard math library. The temporary directory (`TMPDIR`, default `/tmp`) must allow execution. No Python or SDK is required. The floating-point exercises assume binary32 `float` and rounding to nearest with ties to even. Leave fast math disabled.
+
+```sh
+sh check-c.sh
+```
+
+Expect a normal run, a deliberate fault and a test run for each folder. The script checks for exit codes 0, 1 and 0 respectively. The C tests check the underlying decisions. The script removes its temporary binaries and prints `All 12 C11 exercises passed.` on success. The [investigation table](#choose-an-investigation) links to each implementation and its tests.
+
+To inspect one failure, start with [the output decoder](04-rknn-output-contract/src/outputs.c) and [its tests](04-rknn-output-contract/tests/test_outputs.c). In the packed layout a quantization step of four rounds every supplied probability to a reconstructed value of zero. The C program selects this case with `--fault`. The Python commands below select it by name.
+
 ## Try one decision
 
 Use Python 3.10 or later and the standard library. From the repository root, run this example in a POSIX shell.
@@ -63,26 +75,30 @@ Expect exit 1. The coordinates still match, but all four probabilities reconstru
 
 ## Choose an investigation
 
-| Exercise | Question | Expected result on the supplied inputs |
-| --- | --- | --- |
-| [01 Detection baseline](01-detection-baseline/) | Where did the second class go? | Keeping both eligible labels at one location recovers B. An unmatched A remains. |
-| [02 Training audit](02-yolo-training-audit/) | Did a change in training examples help both classes? | In a synthetic logistic regression proxy, A gains two hits at the cutoff while B loses one. |
-| [03 FP32 parity](03-fp32-parity/) | Do equal weights guarantee equal selections? | Changing the activation breaks parity. A separate rounding case changes the suppression winner within score tolerance. |
-| [04 RKNN output](04-rknn-output-contract/) | Can one integer scale carry boxes and scores? | The packed case loses every score. Separate scales preserve the decisions. |
-| [05 Frame timeline](05-frame-timeline/) | Does the average completion rate protect every deadline? | The waiting case sustains 15 FPS in the trace while one frame takes 186 ms against a 145 ms limit. |
-| [06 Memory evidence](06-memory-evidence/) | Which buffers share storage? | Logical, live capacity and allocation peaks differ. Transferred bytes remain unknown. |
-| [07 Attention ablation](07-attention-ablation/) | Which changes deserve another test? | Omission fails quality checks. Narrowing earns synthetic review only. Interrupted runs stay pending. |
-| [08 Integration review](08-yolo-integration-mistakes/) | Which rule first removed the candidate? | A lower threshold recovers g3. It cannot restore g2 after top-only selection. |
-| [09 I/O comparison](09-why-hardware-aware-design/) | Does the faster path help at both loads? | Direct access earns review under the steady schedule. The sparse schedule keeps the packed path. |
-| [10 Layout and fusion](10-layout-and-fusion/) | Does a shorter profile prove a write disappeared? | The same label covers six temporary elements written, zero or an unknown count. |
-| [11 Profile to replay](11-profile-to-replay/) | Should a change advance to independent replay? | All four synthetic pairs qualify. A single late frame can reverse the decision. |
-| [12 Camera input](12-camera-input-geometry/) | What can a correct overlay hide? | Both transforms recover the original box. One turns a square into a rectangle. |
+| Exercise | Question | Expected result on the supplied inputs | C11 |
+| --- | --- | --- | --- |
+| [01 Detection baseline](01-detection-baseline/) | Where did the second class go? | Keeping both eligible labels at one location recovers B. An unmatched A remains. | [Source](01-detection-baseline/src/replay.c) · [Tests](01-detection-baseline/tests/test_replay.c) |
+| [02 Training audit](02-yolo-training-audit/) | Did a change in training examples help both classes? | In a synthetic logistic regression proxy, A gains two hits at the cutoff while B loses one. | [Source](02-yolo-training-audit/src/tiles.c) · [Tests](02-yolo-training-audit/tests/test_tiles.c) |
+| [03 FP32 parity](03-fp32-parity/) | Do equal weights guarantee equal selections? | Changing the activation breaks parity. A separate rounding case changes the suppression winner within score tolerance. | [Source](03-fp32-parity/src/parity.c) · [Tests](03-fp32-parity/tests/test_parity.c) |
+| [04 RKNN output](04-rknn-output-contract/) | Can one integer scale carry boxes and scores? | The packed case loses every score. Separate scales preserve the decisions. | [Source](04-rknn-output-contract/src/outputs.c) · [Tests](04-rknn-output-contract/tests/test_outputs.c) |
+| [05 Frame timeline](05-frame-timeline/) | Does the average completion rate protect every deadline? | The waiting case sustains 15 FPS in the trace while one frame takes 186 ms against a 145 ms limit. | [Source](05-frame-timeline/src/timeline.c) · [Tests](05-frame-timeline/tests/test_timeline.c) |
+| [06 Memory evidence](06-memory-evidence/) | Which buffers share storage? | Logical, live capacity and allocation peaks differ. Transferred bytes remain unknown. | [Source](06-memory-evidence/src/lifetime.c) · [Tests](06-memory-evidence/tests/test_lifetime.c) |
+| [07 Attention ablation](07-attention-ablation/) | Which changes deserve another test? | Omission fails quality checks. Narrowing earns synthetic review only. Interrupted runs stay pending. | [Source](07-attention-ablation/src/ablation.c) · [Tests](07-attention-ablation/tests/test_ablation.c) |
+| [08 Integration review](08-yolo-integration-mistakes/) | Which rule first removed the candidate? | A lower threshold recovers g3. It cannot restore g2 after top-only selection. | [Source](08-yolo-integration-mistakes/src/replay.c) · [Tests](08-yolo-integration-mistakes/tests/test_replay.c) |
+| [09 I/O comparison](09-why-hardware-aware-design/) | Does the faster path help at both loads? | Direct access earns review under the steady schedule. The sparse schedule keeps the packed path. | [Source](09-why-hardware-aware-design/src/paths.c) · [Tests](09-why-hardware-aware-design/tests/test_paths.c) |
+| [10 Layout and fusion](10-layout-and-fusion/) | Does a shorter profile prove a write disappeared? | The same label covers six temporary elements written, zero or an unknown count. | [Source](10-layout-and-fusion/src/layout.c) · [Tests](10-layout-and-fusion/tests/test_layout.c) |
+| [11 Profile to replay](11-profile-to-replay/) | Should a change advance to independent replay? | All four synthetic pairs qualify. A single late frame can reverse the decision. | [Source](11-profile-to-replay/src/review.c) · [Tests](11-profile-to-replay/tests/test_review.c) |
+| [12 Camera input](12-camera-input-geometry/) | What can a correct overlay hide? | Both transforms recover the original box. One turns a square into a rectangle. | [Source](12-camera-input-geometry/src/geometry.c) · [Tests](12-camera-input-geometry/tests/test_geometry.c) |
 
 ## Run and test
 
+Each C exercise builds its synthetic inputs from typed records in the source. The shell script runs the C tests independently. During development we also compared the C and Python results on the supplied examples. We checked class selections, replay decisions and integer counts exactly. For example, in exercise 02 we compared 156 coefficients, 120 prediction scores and six AP values within an absolute tolerance of 1e-12. In exercise 12 we compared 1,600 pixel values across six arrays within 1e-9.
+
+The comparisons cover the examples described in the folders. The C programs do not parse arbitrary Python fixtures or reproduce every diagnostic message. The C demo uses exit 1 for its deliberate fault even when the corresponding Python command distinguishes different types of failure.
+
 Open a folder's README for the exact command, inputs, expected output and deliberate faults. Run its commands **inside that folder** so relative fixture paths resolve. The two YAML files use JSON syntax and are read by Python's built-in JSON parser. Each ADR explains the alternatives, costs and conditions for reconsidering the decision.
 
-Run this command inside any exercise directory.
+Run this Python test command inside any exercise directory.
 
 ```sh
 python3 -B -m unittest discover -s tests -v
@@ -102,6 +118,6 @@ All suites should pass. Individual fault examples deliberately return nonzero. R
 
 ## What these checks establish
 
-The programs test arithmetic, data handling and decision rules. Exercise 02 trains a small classifier on generated tiles. It cannot estimate YOLO accuracy. Exercise 07 evaluates invented summaries and makes no deployment selection. The timing and memory examples replay supplied records without measuring hardware.
+The programs test arithmetic, data handling and decision rules. Exercise 02 trains a small classifier on generated tiles. It cannot estimate YOLO accuracy. These exercises do not train, export, convert or benchmark a YOLO detector on a device. Exercise 07 evaluates invented summaries and makes no deployment selection. The timing and memory examples replay supplied records without measuring hardware.
 
 For a deployment decision, preserve reviewed input IDs and training history, verify the exported and converted outputs, then run matched trials on the target. Check per-class errors, end-to-end latency, dropped frames, display and reception, and actual allocations. Measuring memory traffic requires a separate observation. Carry the first unresolved discrepancy into the next comparison.

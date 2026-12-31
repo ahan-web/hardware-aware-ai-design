@@ -2,6 +2,30 @@
 
 [English article](ARTICLE.md) · [한국어 아티클](ARTICLE.ko.md) · [Decision](ADR.md) · [Series](../README.md)
 
+## C11 host exercise
+
+[Source](src/layout.c) · [Types](src/layout.h) · [Tests](tests/test_layout.c)
+
+Check integer output before interpreting the temporary write count. A staged reader can hide a packing step behind the same label as a direct reader.
+
+Run from this directory with a C11 compiler. The tests exit 0 on success.
+
+```sh
+cc -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Isrc src/*.c -lm -o /tmp/hwai10_layout
+/tmp/hwai10_layout
+rc=0
+/tmp/hwai10_layout --fault || rc=$?
+test "$rc" -eq 1
+cc -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Isrc -DLAB_NO_MAIN src/*.c tests/*.c -lm -o /tmp/hwai10_layout_test
+/tmp/hwai10_layout_test
+```
+
+Expect `13 15 14` and zero temporary elements for direct access (exit 0). With `--fault`, reading concatenated planes as adjacent pairs produces `11 17 8` and a mismatch (exit 1).
+
+The tests cover all five Python modes and inputs that mask the fault. C accepts up to 32 positions per plane and widens signed 32-bit samples to 64 bits before mixing. Python reads JSON and supports longer lists. Counts describe logical temporary elements only.
+
+## Python exercise
+
 From this directory, use Python 3.10+ with the standard library.
 
 ```sh
