@@ -1,8 +1,27 @@
 #include "review.h"
 #include <assert.h>
 
+typedef struct { char axis; int32_t inputs, outputs, ticks; } Point;
+
+static bool input_delta(Point a, Point b, int64_t *delta)
+{
+    if (a.axis != 'i' || b.axis != 'i' || a.outputs != b.outputs ||
+        a.outputs <= 0 || a.inputs <= 0 || a.inputs >= b.inputs ||
+        a.ticks <= 0 || b.ticks <= 0) return false;
+    *delta = (int64_t)b.ticks - a.ticks;
+    return true;
+}
+
 int main(void)
 {
+    Point a = {'i',19,16,7}, b = {'i',20,16,10}, c = {'i',21,16,8};
+    int64_t delta;
+    assert(input_delta(a, b, &delta) && delta == 3);
+    assert(input_delta(b, c, &delta) && delta == -2);
+    assert(!input_delta(a, (Point){'o',16,20,10}, &delta));
+    assert(!input_delta(a, (Point){'i',20,17,10}, &delta));
+    assert(input_delta(a, (Point){'i',38,16,7}, &delta) && delta == 0);
+
     Report r;
     Replay p = example;
     assert(review(&p, &r) == REVIEW);

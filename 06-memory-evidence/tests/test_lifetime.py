@@ -17,6 +17,22 @@ class LifetimeTest(unittest.TestCase):
         self.assertEqual(result, dict(logical=736, live_capacity=640,
                                       allocated=1024, fast=384))
 
+    def test_equal_lifetimes_different_block_capacity(self):
+        small = self.case("early")
+        large = [row.copy() for row in small]
+        large[0]["bytes"] = "512"
+        a, b = (summarize(self.tensors, records) for records in (small, large))
+        self.assertEqual((a["logical"], b["logical"]), (736, 736))
+        self.assertEqual((a["live_capacity"], b["live_capacity"]), (640, 768))
+        self.assertEqual((a["allocated"], b["allocated"]), (1024, 1152))
+        large[0]["release"] = ""
+        with self.assertRaisesRegex(KeyError, "release"):
+            summarize(self.tensors, large)
+
+    def test_duplicate_tensor_is_not_an_alias(self):
+        with self.assertRaisesRegex(ValueError, "duplicate tensor"):
+            summarize(self.tensors + [self.tensors[0]], self.case("early"))
+
     def test_remove_view(self):
         self.tensors.pop(1)
         result = summarize(self.tensors, self.case("early"))

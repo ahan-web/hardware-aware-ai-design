@@ -1,8 +1,19 @@
 #include "ablation.h"
 #include <assert.h>
 
+/* One score row per query. Only the K and V columns are grouped. */
+static int32_t score_count(uint8_t rows, uint8_t width, int key_count, int value_count)
+{
+    if (!rows || !width || width % 3 ||
+        key_count != value_count || key_count != (int32_t)rows * width / 3) return -1;
+    return (int32_t)rows * width * key_count;
+}
+
 int main(void)
 {
+    assert(score_count(3, 6, 6, 6) == 108);
+    assert(score_count(3, 6, 6, 5) == -1);
+    assert(score_count(3, 5, 5, 5) == -1);
     Comparison c;
     assert(compare(&anchor, &control, &narrow, &c) == ELIGIBLE);
     assert(c.ap_loss == 1 && c.small_loss == 2);

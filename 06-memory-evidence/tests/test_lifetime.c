@@ -44,6 +44,12 @@ int main(void)
     p.tensors[0].name = p.tensors[1].name;
     assert(summarize(&p,&r) == DUPLICATE_TENSOR);
     p = baseline;
+    p.blocks[0].capacity = 512;
+    assert(summarize(&p,&r) == OK && r.logical == 736);
+    assert(r.live_capacity == 768 && r.allocated == 1152);
+    p.blocks[0].has_release = false;
+    assert(summarize(&p,&r) == MISSING);
+    p = baseline;
     p.blocks[0].capacity = UINT32_MAX;
     assert(summarize(&p,&r) == OK && r.allocated == (uint64_t)UINT32_MAX+640);
     return 0;

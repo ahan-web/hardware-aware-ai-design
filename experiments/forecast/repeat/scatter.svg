@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 335">
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="sans-serif" font-size="13" fill="#202b3e">
+<text x="35" y="20">Mean run P95 (ms) · dashed budget · different x and y scales</text>
+<text x="50" y="45">regular · y measured, x predicted</text>
+<path d="M50 60v230h230" stroke="#8694a2" fill="none"/>
+<path d="M245.90 60v230M50 237.02h230" stroke="#555" stroke-dasharray="3 4"/>
+<text x="8" y="65">1.085</text><text x="38" y="305">0</text><text x="260" y="305">0.294</text>
+<circle cx="190.78" cy="246.96" r="4" fill="#5b6777" opacity=".75"><title>sum19 constant (0.1797, 0.2031)</title></circle>
+<circle cx="190.78" cy="246.47" r="4" fill="#5b6777" opacity=".75"><title>sum20 constant (0.1797, 0.2054)</title></circle>
+<circle cx="190.78" cy="247.18" r="4" fill="#5b6777" opacity=".75"><title>max21 constant (0.1797, 0.2021)</title></circle>
+<circle cx="190.78" cy="237.62" r="4" fill="#5b6777" opacity=".75"><title>max37 constant (0.1797, 0.2472)</title></circle>
+<circle cx="157.37" cy="246.96" r="4" fill="#b53412" opacity=".75"><title>sum19 T0 (0.1370, 0.2031)</title></circle>
+<circle cx="163.02" cy="246.47" r="4" fill="#b53412" opacity=".75"><title>sum20 T0 (0.1442, 0.2054)</title></circle>
+<circle cx="168.67" cy="247.18" r="4" fill="#b53412" opacity=".75"><title>max21 T0 (0.1514, 0.2021)</title></circle>
+<circle cx="259.09" cy="237.62" r="4" fill="#b53412" opacity=".75"><title>max37 T0 (0.2668, 0.2472)</title></circle>
+<circle cx="169.18" cy="246.96" r="4" fill="#006960" opacity=".75"><title>sum19 T1 (0.1521, 0.2031)</title></circle>
+<circle cx="169.18" cy="246.47" r="4" fill="#006960" opacity=".75"><title>sum20 T1 (0.1521, 0.2054)</title></circle>
+<circle cx="169.18" cy="247.18" r="4" fill="#006960" opacity=".75"><title>max21 T1 (0.1521, 0.2021)</title></circle>
+<circle cx="248.63" cy="237.62" r="4" fill="#006960" opacity=".75"><title>max37 T1 (0.2535, 0.2472)</title></circle>
+<text x="380" y="45">sparse · y measured, x predicted</text>
+<path d="M380 60v230h230" stroke="#8694a2" fill="none"/>
+<path d="M575.90 60v230M380 237.02h230" stroke="#555" stroke-dasharray="3 4"/>
+<text x="338" y="65">1.085</text><text x="368" y="305">0</text><text x="590" y="305">0.294</text>
+<circle cx="520.78" cy="80.91" r="4" fill="#5b6777" opacity=".75"><title>sum21 constant (0.1797, 0.9867)</title></circle>
+<circle cx="520.78" cy="242.19" r="4" fill="#5b6777" opacity=".75"><title>sum37 constant (0.1797, 0.2256)</title></circle>
+<circle cx="520.78" cy="209.36" r="4" fill="#5b6777" opacity=".75"><title>relu21 constant (0.1797, 0.3805)</title></circle>
+<circle cx="520.78" cy="234.75" r="4" fill="#5b6777" opacity=".75"><title>relu37 constant (0.1797, 0.2607)</title></circle>
+<circle cx="520.78" cy="227.37" r="4" fill="#5b6777" opacity=".75"><title>sum19 constant (0.1797, 0.2956)</title></circle>
+<circle cx="520.78" cy="243.34" r="4" fill="#5b6777" opacity=".75"><title>sum20 constant (0.1797, 0.2202)</title></circle>
+<circle cx="520.78" cy="237.12" r="4" fill="#5b6777" opacity=".75"><title>max21 constant (0.1797, 0.2495)</title></circle>
+<circle cx="520.78" cy="241.42" r="4" fill="#5b6777" opacity=".75"><title>max37 constant (0.1797, 0.2293)</title></circle>
+<circle cx="498.67" cy="80.91" r="4" fill="#b53412" opacity=".75"><title>sum21 T0 (0.1514, 0.9867)</title></circle>
+<circle cx="589.09" cy="242.19" r="4" fill="#b53412" opacity=".75"><title>sum37 T0 (0.2668, 0.2256)</title></circle>
+<circle cx="498.67" cy="209.36" r="4" fill="#b53412" opacity=".75"><title>relu21 T0 (0.1514, 0.3805)</title></circle>
+<circle cx="589.09" cy="234.75" r="4" fill="#b53412" opacity=".75"><title>relu37 T0 (0.2668, 0.2607)</title></circle>
+<circle cx="487.37" cy="227.37" r="4" fill="#b53412" opacity=".75"><title>sum19 T0 (0.1370, 0.2956)</title></circle>
+<circle cx="493.02" cy="243.34" r="4" fill="#b53412" opacity=".75"><title>sum20 T0 (0.1442, 0.2202)</title></circle>
+<circle cx="498.67" cy="237.12" r="4" fill="#b53412" opacity=".75"><title>max21 T0 (0.1514, 0.2495)</title></circle>
+<circle cx="589.09" cy="241.42" r="4" fill="#b53412" opacity=".75"><title>max37 T0 (0.2668, 0.2293)</title></circle>
+<circle cx="499.18" cy="80.91" r="4" fill="#006960" opacity=".75"><title>sum21 T1 (0.1521, 0.9867)</title></circle>
+<circle cx="578.63" cy="242.19" r="4" fill="#006960" opacity=".75"><title>sum37 T1 (0.2535, 0.2256)</title></circle>
+<circle cx="499.18" cy="209.36" r="4" fill="#006960" opacity=".75"><title>relu21 T1 (0.1521, 0.3805)</title></circle>
+<circle cx="578.63" cy="234.75" r="4" fill="#006960" opacity=".75"><title>relu37 T1 (0.2535, 0.2607)</title></circle>
+<circle cx="499.18" cy="227.37" r="4" fill="#006960" opacity=".75"><title>sum19 T1 (0.1521, 0.2956)</title></circle>
+<circle cx="499.18" cy="243.34" r="4" fill="#006960" opacity=".75"><title>sum20 T1 (0.1521, 0.2202)</title></circle>
+<circle cx="499.18" cy="237.12" r="4" fill="#006960" opacity=".75"><title>max21 T1 (0.1521, 0.2495)</title></circle>
+<circle cx="578.63" cy="241.42" r="4" fill="#006960" opacity=".75"><title>max37 T1 (0.2535, 0.2293)</title></circle>
+<text x="95" y="328">Grey constant · orange T0 · teal T1 · overlapping points possible</text></g></svg>

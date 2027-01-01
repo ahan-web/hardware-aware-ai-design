@@ -1,8 +1,49 @@
 # Hardware-Aware Object Detection on RK3588
 
+**Memory-Efficient Computing for Embedded and Edge AI Systems**
+
+Sharing weights across three inference contexts reduced unique buffer allocation after the first inference by **28.1%**. In a separate board comparison, changing input synchronization and output access together raised throughput but increased p95 latency under lighter load. That regression argued against replacing the original path outright.
+
+| Board measurement | Baseline → candidate | Scope and decision |
+| --- | ---: | --- |
+| [Unique allocation](cases/board-results/#weights-and-allocation) | 176.9 → 127.2 MiB | Sampled tensor and detection checks passed. The snapshot leaves peak RAM and traffic unknown. |
+| [Unrestricted completions](cases/board-results/#throughput-and-scheduled-latency) | 61.1 → 63.4 fps | Same compiled detector. The two changes were tested together. |
+| Regular schedule, mean run p95 | 47.3 → 45.9 ms | Detection files agreed on the collections checked. Integer checks covered a smaller sample. |
+| Lighter schedule, mean run p95 | 50.0 → 62.4 ms | Slower in five of six pairs. [Why keep two readers?](09-why-hardware-aware-design/ADR.md) |
+
+Each reported timing estimate uses six run pairs on one board. Scheduled latency is the mean of the six run-level p95s. Changes use unrounded measurements. [Board results and paired intervals](cases/board-results/) · [Board account](09-why-hardware-aware-design/ARTICLE.md) · [Diagnostic model comparison and rejection](cases/board-results/#model-change-and-missed-detections)
+
+## Two experiments on a Linux host
+
+Both experiments use generated workloads. They measure host behavior. Neither predicts detector latency on a board or establishes a system RAM requirement.
+
+| Question | Measured result | Verification |
+| --- | --- | --- |
+| [How small can a dedicated pool be?](experiments/memory-pool/) | With overlapping buffer lifetimes, 1,920 B failed in six processes and 1,984 B passed in six. | [C11 allocator](experiments/memory-pool/pool.c) · [Tests](experiments/memory-pool/tests/test_pool.py) |
+| [Can predicted latency select a graph?](experiments/forecast/) | At 0.25 ms, T1 (padded operations) gave 8 false passes in 12 cases. A separately calibrated repeat gave 3 false passes and 3 false rejects in 12. Measured outcomes also changed. Keep selection open. | [Scorer](experiments/forecast/score.py) · [Tests](experiments/forecast/tests/test_score.py) |
+
+## What did the C++20 reader cost on a host?
+
+On one x86-64 host, a single scan of synthetic 17-byte rows took less time with direct access. Across eight scans, packing once took less time on average. A repeat of the original eight-scan protocol gave a paired 95% interval that included zero. This test times a byte sum and cannot explain the board latency change.
+
+[C++20 implementation and tests](bench/reader/) · [Host measurements, controls and repeats](cases/io-comparison/)
+
+## Follow four synthetic host exercises
+
+The examples below illustrate the decisions. They cannot reproduce the board measurements. Run the [model change tests](cases/model-change/#run-the-rejection) separately.
+
+| Start here | What changes the decision? | Source and tests |
+| --- | --- | --- |
+| [09 Check the output](09-why-hardware-aware-design/) | A stride error passes the first row. The second row stops the timing comparison. | [Reader](09-why-hardware-aware-design/src/paths.c) · [Tests](09-why-hardware-aware-design/tests/test_paths.c) |
+| [06 Count buffers](06-memory-evidence/) | Two views can share one allocation. A reservation leaves occupancy unconfirmed. | [Lifetimes](06-memory-evidence/src/tensor_lifetime.py) · [Tests](06-memory-evidence/tests/test_lifetime.py) |
+| [07 Check missed detections](07-attention-ablation/) | A better ranking loses one object at the fixed threshold. [Synthetic rejection with invented IDs](cases/model-change/). | [Scoring](07-attention-ablation/src/operating_point.py) · [Tests](07-attention-ablation/tests/test_operating_point.py) |
+| [11 Replay the change](11-profile-to-replay/) | One late frame rules out a candidate. The replay cannot predict an unseen model's latency. | [Replay](11-profile-to-replay/src/review.c) · [Tests](11-profile-to-replay/tests/test_review.c) |
+
+## Trace a missing detection
+
 A small object disappears from the final list. Should you change the training data, the exported graph, the decoder or the model itself? These twelve independent exercises in C11 and Python show how to isolate the cause before deciding whether to retrain.
 
-The design questions come from work with YOLO and the RKNPU. **Every example uses synthetic inputs on a host CPU.** You can reproduce the checks without a board, weights, a camera or a conversion tool.
+The design questions come from work with YOLO and the RKNPU. **All twelve exercises use synthetic inputs on a host CPU.** You can reproduce the checks without a board, weights, a camera or a conversion tool.
 
 Use Python to edit the input files and inspect intermediate results. Use C11 to follow the same decisions through typed records, array indexing and explicit buffer limits. Both implementations and the fixtures were written for these exercises. The converter and runtime used in the motivating hardware work are external tools. No SDK code, model artifacts or device traces are included.
 
@@ -118,6 +159,6 @@ All suites should pass. Individual fault examples deliberately return nonzero. R
 
 ## What these checks establish
 
-The programs test arithmetic, data handling and decision rules. Exercise 02 trains a small classifier on generated tiles. It cannot estimate YOLO accuracy. These exercises do not train, export, convert or benchmark a YOLO detector on a device. Exercise 07 evaluates invented summaries and makes no deployment selection. The timing and memory examples replay supplied records without measuring hardware.
+The programs test arithmetic, data handling and decision rules. Exercise 02 trains a small classifier on generated tiles. It cannot estimate YOLO accuracy. These exercises do not train, export, convert or benchmark a YOLO detector on a device. Exercise 07 evaluates invented summaries and makes no deployment selection. The numbered timing and memory examples replay supplied records. The separate C++20 comparison measures host execution time on synthetic inputs.
 
 For a deployment decision, preserve reviewed input IDs and training history, verify the exported and converted outputs, then run matched trials on the target. Check per-class errors, end-to-end latency, dropped frames, display and reception, and actual allocations. Measuring memory traffic requires a separate observation. Carry the first unresolved discrepancy into the next comparison.

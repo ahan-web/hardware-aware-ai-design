@@ -1,0 +1,259 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 800" width="1040" height="800">
+<title>Host time per input, paired by run. Lower is faster.</title>
+<rect width="1040" height="800" fill="white"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#172c42" font-size="15">
+<text x="36" y="36" font-size="22" font-weight="bold">Host time per input · lower is faster</text>
+<text x="36" y="65">Blue ring = pack + scan. Green dot = direct scan. Orange line = direct took longer.</text>
+<g transform="translate(36 106)">
+<text font-size="19" font-weight="bold">Two tiles · 1 scan (ns)</text>
+<text y="26">Mean 22.573 → 9.251   Δ -13.322</text>
+<text y="48">Paired 95% CI [-14.500, -12.144]</text>
+<path d="M45 62v226" stroke="#dbe3eb"/>
+<text x="45" y="309" text-anchor="middle">0</text>
+<path d="M141 62v226" stroke="#dbe3eb"/>
+<text x="141" y="309" text-anchor="middle">7</text>
+<path d="M237 62v226" stroke="#dbe3eb"/>
+<text x="237" y="309" text-anchor="middle">14</text>
+<path d="M333 62v226" stroke="#dbe3eb"/>
+<text x="333" y="309" text-anchor="middle">21</text>
+<path d="M429 62v226" stroke="#dbe3eb"/>
+<text x="429" y="309" text-anchor="middle">28</text>
+<text x="23" y="77" text-anchor="end">1</text>
+<path d="M346.32 72H148.21" stroke="#788da1" stroke-width="3"/>
+<circle cx="346.32" cy="72" r="6" stroke="#2052a0" stroke-width="2" fill="white"/>
+<circle cx="148.21" cy="72" r="4" fill="#007358"/>
+<text x="23" y="96" text-anchor="end">2</text>
+<path d="M367.41 91H158.09" stroke="#788da1" stroke-width="3"/>
+<circle cx="367.41" cy="91" r="6" stroke="#2052a0" stroke-width="2" fill="white"/>
+<circle cx="158.09" cy="91" r="4" fill="#007358"/>
+<text x="23" y="115" text-anchor="end">3</text>
+<path d="M329.44 110H197.40" stroke="#788da1" stroke-width="3"/>
+<circle cx="329.44" cy="110" r="6" stroke="#2052a0" stroke-width="2" fill="white"/>
+<circle cx="197.40" cy="110" r="4" fill="#007358"/>
+<text x="23" y="134" text-anchor="end">4</text>
+<path d="M318.51 129H146.53" stroke="#788da1" stroke-width="3"/>
+<circle cx="318.51" cy="129" r="6" stroke="#2052a0" stroke-width="2" fill="white"/>
+<circle cx="146.53" cy="129" r="4" fill="#007358"/>
+<text x="23" y="153" text-anchor="end">5</text>
+<path d="M323.18 148H174.89" stroke="#788da1" stroke-width="3"/>
+<circle cx="323.18" cy="148" r="6" stroke="#2052a0" stroke-width="2" fill="white"/>
+<circle cx="174.89" cy="148" r="4" fill="#007358"/>
+<text x="23" y="172" text-anchor="end">6</text>
+<path d="M340.99 167H169.34" stroke="#788da1" stroke-width="3"/>
+<circle cx="340.99" cy="167" r="6" stroke="#2052a0" stroke-width="2" fill="white"/>
+<circle cx="169.34" cy="167" r="4" fill="#007358"/>
+<text x="23" y="191" text-anchor="end">7</text>
+<path d="M356.45 186H165.73" stroke="#788da1" stroke-width="3"/>
+<circle cx="356.45" cy="186" r="6" stroke="#2052a0" stroke-width="2" fill="white"/>
+<circle cx="165.73" cy="186" r="4" fill="#007358"/>
+<text x="23" y="210" text-anchor="end">8</text>
+<path d="M347.35 205H164.44" stroke="#788da1" stroke-width="3"/>
+<circle cx="347.35" cy="205" r="6" stroke="#2052a0" stroke-width="2" fill="white"/>
+<circle cx="164.44" cy="205" r="4" fill="#007358"/>
+<text x="23" y="229" text-anchor="end">9</text>
+<path d="M386.58 224H192.98" stroke="#788da1" stroke-width="3"/>
+<circle cx="386.58" cy="224" r="6" stroke="#2052a0" stroke-width="2" fill="white"/>
+<circle cx="192.98" cy="224" r="4" fill="#007358"/>
+<text x="23" y="248" text-anchor="end">10</text>
+<path d="M379.21 243H198.21" stroke="#788da1" stroke-width="3"/>
+<circle cx="379.21" cy="243" r="6" stroke="#2052a0" stroke-width="2" fill="white"/>
+<circle cx="198.21" cy="243" r="4" fill="#007358"/>
+<text x="23" y="267" text-anchor="end">11</text>
+<path d="M366.60 262H180.98" stroke="#788da1" stroke-width="3"/>
+<circle cx="366.60" cy="262" r="6" stroke="#2052a0" stroke-width="2" fill="white"/>
+<circle cx="180.98" cy="262" r="4" fill="#007358"/>
+<text x="23" y="286" text-anchor="end">12</text>
+<path d="M392.90 281H165.71" stroke="#788da1" stroke-width="3"/>
+<circle cx="392.90" cy="281" r="6" stroke="#2052a0" stroke-width="2" fill="white"/>
+<circle cx="165.71" cy="281" r="4" fill="#007358"/>
+</g>
+<g transform="translate(546 106)">
+<text font-size="19" font-weight="bold">Wide rows · 1 scan (µs)</text>
+<text y="26">Mean 182.709 → 139.850   Δ -42.859</text>
+<text y="48">Paired 95% CI [-54.444, -31.274]</text>
+<path d="M45 62v226" stroke="#dbe3eb"/>
+<text x="45" y="309" text-anchor="middle">0</text>
+<path d="M141 62v226" stroke="#dbe3eb"/>
+<text x="141" y="309" text-anchor="middle">51</text>
+<path d="M237 62v226" stroke="#dbe3eb"/>
+<text x="237" y="309" text-anchor="middle">102</text>
+<path d="M333 62v226" stroke="#dbe3eb"/>
+<text x="333" y="309" text-anchor="middle">153</text>
+<path d="M429 62v226" stroke="#dbe3eb"/>
+<text x="429" y="309" text-anchor="middle">204</text>
+<text x="23" y="77" text-anchor="end">1</text>
+<path d="M428.08 72H328.13" stroke="#788da1" stroke-width="3"/>
+<circle cx="428.08" cy="72" r="6" stroke="#2052a0" stroke-width="2" fill="white"/>
+<circle cx="328.13" cy="72" r="4" fill="#007358"/>
+<text x="23" y="96" text-anchor="end">2</text>
+<path d="M425.19 91H349.26" stroke="#788da1" stroke-width="3"/>
+<circle cx="425.19" cy="91" r="6" stroke="#2052a0" stroke-width="2" fill="white"/>
+<circle cx="349.26" cy="91" r="4" fill="#007358"/>
+<text x="23" y="115" text-anchor="end">3</text>
+<path d="M383.39 110H371.94" stroke="#788da1" stroke-width="3"/>
+<circle cx="383.39" cy="110" r="6" stroke="#2052a0" stroke-width="2" fill="white"/>
+<circle cx="371.94" cy="110" r="4" fill="#007358"/>
+<text x="23" y="134" text-anchor="end">4</text>
+<path d="M351.67 129H281.00" stroke="#788da1" stroke-width="3"/>
+<circle cx="351.67" cy="129" r="6" stroke="#2052a0" stroke-width="2" fill="white"/>
+<circle cx="281.00" cy="129" r="4" fill="#007358"/>
+<text x="23" y="153" text-anchor="end">5</text>
+<path d="M389.68 148H296.45" stroke="#788da1" stroke-width="3"/>
+<circle cx="389.68" cy="148" r="6" stroke="#2052a0" stroke-width="2" fill="white"/>
+<circle cx="296.45" cy="148" r="4" fill="#007358"/>
+<text x="23" y="172" text-anchor="end">6</text>
+<path d="M345.03 167H324.20" stroke="#788da1" stroke-width="3"/>
+<circle cx="345.03" cy="167" r="6" stroke="#2052a0" stroke-width="2" fill="white"/>
+<circle cx="324.20" cy="167" r="4" fill="#007358"/>
+<text x="23" y="191" text-anchor="end">7</text>
+<path d="M376.04 186H287.33" stroke="#788da1" stroke-width="3"/>
+<circle cx="376.04" cy="186" r="6" stroke="#2052a0" stroke-width="2" fill="white"/>
+<circle cx="287.33" cy="186" r="4" fill="#007358"/>
+<text x="23" y="210" text-anchor="end">8</text>
+<path d="M397.24 205H322.39" stroke="#788da1" stroke-width="3"/>
+<circle cx="397.24" cy="205" r="6" stroke="#2052a0" stroke-width="2" fill="white"/>
+<circle cx="322.39" cy="205" r="4" fill="#007358"/>
+<text x="23" y="229" text-anchor="end">9</text>
+<path d="M389.32 224H269.58" stroke="#788da1" stroke-width="3"/>
+<circle cx="389.32" cy="224" r="6" stroke="#2052a0" stroke-width="2" fill="white"/>
+<circle cx="269.58" cy="224" r="4" fill="#007358"/>
+<text x="23" y="248" text-anchor="end">10</text>
+<path d="M397.80 243H289.74" stroke="#788da1" stroke-width="3"/>
+<circle cx="397.80" cy="243" r="6" stroke="#2052a0" stroke-width="2" fill="white"/>
+<circle cx="289.74" cy="243" r="4" fill="#007358"/>
+<text x="23" y="267" text-anchor="end">11</text>
+<path d="M425.80 262H305.86" stroke="#788da1" stroke-width="3"/>
+<circle cx="425.80" cy="262" r="6" stroke="#2052a0" stroke-width="2" fill="white"/>
+<circle cx="305.86" cy="262" r="4" fill="#007358"/>
+<text x="23" y="286" text-anchor="end">12</text>
+<path d="M357.84 281H273.09" stroke="#788da1" stroke-width="3"/>
+<circle cx="357.84" cy="281" r="6" stroke="#2052a0" stroke-width="2" fill="white"/>
+<circle cx="273.09" cy="281" r="4" fill="#007358"/>
+</g>
+<g transform="translate(36 462)">
+<text font-size="19" font-weight="bold">Narrow rows · 1 scan (µs)</text>
+<text y="26">Mean 18.839 → 11.205   Δ -7.634</text>
+<text y="48">Paired 95% CI [-9.068, -6.200]</text>
+<path d="M45 62v226" stroke="#dbe3eb"/>
+<text x="45" y="309" text-anchor="middle">0</text>
+<path d="M141 62v226" stroke="#dbe3eb"/>
+<text x="141" y="309" text-anchor="middle">6</text>
+<path d="M237 62v226" stroke="#dbe3eb"/>
+<text x="237" y="309" text-anchor="middle">12</text>
+<path d="M333 62v226" stroke="#dbe3eb"/>
+<text x="333" y="309" text-anchor="middle">18</text>
+<path d="M429 62v226" stroke="#dbe3eb"/>
+<text x="429" y="309" text-anchor="middle">24</text>
+<text x="23" y="77" text-anchor="end">1</text>
+<path d="M339.01 72H263.26" stroke="#788da1" stroke-width="3"/>
+<circle cx="339.01" cy="72" r="6" stroke="#2052a0" stroke-width="2" fill="white"/>
+<circle cx="263.26" cy="72" r="4" fill="#007358"/>
+<text x="23" y="96" text-anchor="end">2</text>
+<path d="M315.22 91H227.37" stroke="#788da1" stroke-width="3"/>
+<circle cx="315.22" cy="91" r="6" stroke="#2052a0" stroke-width="2" fill="white"/>
+<circle cx="227.37" cy="91" r="4" fill="#007358"/>
+<text x="23" y="115" text-anchor="end">3</text>
+<path d="M358.42 110H206.23" stroke="#788da1" stroke-width="3"/>
+<circle cx="358.42" cy="110" r="6" stroke="#2052a0" stroke-width="2" fill="white"/>
+<circle cx="206.23" cy="110" r="4" fill="#007358"/>
+<text x="23" y="134" text-anchor="end">4</text>
+<path d="M368.48 129H224.56" stroke="#788da1" stroke-width="3"/>
+<circle cx="368.48" cy="129" r="6" stroke="#2052a0" stroke-width="2" fill="white"/>
+<circle cx="224.56" cy="129" r="4" fill="#007358"/>
+<text x="23" y="153" text-anchor="end">5</text>
+<path d="M363.11 148H206.69" stroke="#788da1" stroke-width="3"/>
+<circle cx="363.11" cy="148" r="6" stroke="#2052a0" stroke-width="2" fill="white"/>
+<circle cx="206.69" cy="148" r="4" fill="#007358"/>
+<text x="23" y="172" text-anchor="end">6</text>
+<path d="M362.38 167H223.39" stroke="#788da1" stroke-width="3"/>
+<circle cx="362.38" cy="167" r="6" stroke="#2052a0" stroke-width="2" fill="white"/>
+<circle cx="223.39" cy="167" r="4" fill="#007358"/>
+<text x="23" y="191" text-anchor="end">7</text>
+<path d="M367.78 186H196.52" stroke="#788da1" stroke-width="3"/>
+<circle cx="367.78" cy="186" r="6" stroke="#2052a0" stroke-width="2" fill="white"/>
+<circle cx="196.52" cy="186" r="4" fill="#007358"/>
+<text x="23" y="210" text-anchor="end">8</text>
+<path d="M326.59 205H199.82" stroke="#788da1" stroke-width="3"/>
+<circle cx="326.59" cy="205" r="6" stroke="#2052a0" stroke-width="2" fill="white"/>
+<circle cx="199.82" cy="205" r="4" fill="#007358"/>
+<text x="23" y="229" text-anchor="end">9</text>
+<path d="M325.24 224H208.16" stroke="#788da1" stroke-width="3"/>
+<circle cx="325.24" cy="224" r="6" stroke="#2052a0" stroke-width="2" fill="white"/>
+<circle cx="208.16" cy="224" r="4" fill="#007358"/>
+<text x="23" y="248" text-anchor="end">10</text>
+<path d="M335.11 243H200.47" stroke="#788da1" stroke-width="3"/>
+<circle cx="335.11" cy="243" r="6" stroke="#2052a0" stroke-width="2" fill="white"/>
+<circle cx="200.47" cy="243" r="4" fill="#007358"/>
+<text x="23" y="267" text-anchor="end">11</text>
+<path d="M354.32 262H306.23" stroke="#788da1" stroke-width="3"/>
+<circle cx="354.32" cy="262" r="6" stroke="#2052a0" stroke-width="2" fill="white"/>
+<circle cx="306.23" cy="262" r="4" fill="#007358"/>
+<text x="23" y="286" text-anchor="end">12</text>
+<path d="M341.43 281H228.67" stroke="#788da1" stroke-width="3"/>
+<circle cx="341.43" cy="281" r="6" stroke="#2052a0" stroke-width="2" fill="white"/>
+<circle cx="228.67" cy="281" r="4" fill="#007358"/>
+</g>
+<g transform="translate(546 462)">
+<text font-size="19" font-weight="bold">Narrow rows · 8 scans (µs)</text>
+<text y="26">Mean 88.177 → 100.497   Δ +12.320</text>
+<text y="48">Paired 95% CI [+5.148, +19.492]</text>
+<path d="M45 62v226" stroke="#dbe3eb"/>
+<text x="45" y="309" text-anchor="middle">0</text>
+<path d="M141 62v226" stroke="#dbe3eb"/>
+<text x="141" y="309" text-anchor="middle">35</text>
+<path d="M237 62v226" stroke="#dbe3eb"/>
+<text x="237" y="309" text-anchor="middle">70</text>
+<path d="M333 62v226" stroke="#dbe3eb"/>
+<text x="333" y="309" text-anchor="middle">105</text>
+<path d="M429 62v226" stroke="#dbe3eb"/>
+<text x="429" y="309" text-anchor="middle">140</text>
+<text x="23" y="77" text-anchor="end">1</text>
+<path d="M294.03 72H309.39" stroke="#be5200" stroke-width="3"/>
+<circle cx="294.03" cy="72" r="6" stroke="#2052a0" stroke-width="2" fill="white"/>
+<circle cx="309.39" cy="72" r="4" fill="#007358"/>
+<text x="23" y="96" text-anchor="end">2</text>
+<path d="M304.71 91H334.89" stroke="#be5200" stroke-width="3"/>
+<circle cx="304.71" cy="91" r="6" stroke="#2052a0" stroke-width="2" fill="white"/>
+<circle cx="334.89" cy="91" r="4" fill="#007358"/>
+<text x="23" y="115" text-anchor="end">3</text>
+<path d="M281.01 110H303.14" stroke="#be5200" stroke-width="3"/>
+<circle cx="281.01" cy="110" r="6" stroke="#2052a0" stroke-width="2" fill="white"/>
+<circle cx="303.14" cy="110" r="4" fill="#007358"/>
+<text x="23" y="134" text-anchor="end">4</text>
+<path d="M352.66 129H427.77" stroke="#be5200" stroke-width="3"/>
+<circle cx="352.66" cy="129" r="6" stroke="#2052a0" stroke-width="2" fill="white"/>
+<circle cx="427.77" cy="129" r="4" fill="#007358"/>
+<text x="23" y="153" text-anchor="end">5</text>
+<path d="M280.16 148H264.04" stroke="#788da1" stroke-width="3"/>
+<circle cx="280.16" cy="148" r="6" stroke="#2052a0" stroke-width="2" fill="white"/>
+<circle cx="264.04" cy="148" r="4" fill="#007358"/>
+<text x="23" y="172" text-anchor="end">6</text>
+<path d="M245.31 167H269.85" stroke="#be5200" stroke-width="3"/>
+<circle cx="245.31" cy="167" r="6" stroke="#2052a0" stroke-width="2" fill="white"/>
+<circle cx="269.85" cy="167" r="4" fill="#007358"/>
+<text x="23" y="191" text-anchor="end">7</text>
+<path d="M322.81 186H330.94" stroke="#be5200" stroke-width="3"/>
+<circle cx="322.81" cy="186" r="6" stroke="#2052a0" stroke-width="2" fill="white"/>
+<circle cx="330.94" cy="186" r="4" fill="#007358"/>
+<text x="23" y="210" text-anchor="end">8</text>
+<path d="M253.38 205H259.21" stroke="#be5200" stroke-width="3"/>
+<circle cx="253.38" cy="205" r="6" stroke="#2052a0" stroke-width="2" fill="white"/>
+<circle cx="259.21" cy="205" r="4" fill="#007358"/>
+<text x="23" y="229" text-anchor="end">9</text>
+<path d="M280.06 224H321.57" stroke="#be5200" stroke-width="3"/>
+<circle cx="280.06" cy="224" r="6" stroke="#2052a0" stroke-width="2" fill="white"/>
+<circle cx="321.57" cy="224" r="4" fill="#007358"/>
+<text x="23" y="248" text-anchor="end">10</text>
+<path d="M288.49 243H345.51" stroke="#be5200" stroke-width="3"/>
+<circle cx="288.49" cy="243" r="6" stroke="#2052a0" stroke-width="2" fill="white"/>
+<circle cx="345.51" cy="243" r="4" fill="#007358"/>
+<text x="23" y="267" text-anchor="end">11</text>
+<path d="M269.00 262H362.02" stroke="#be5200" stroke-width="3"/>
+<circle cx="269.00" cy="262" r="6" stroke="#2052a0" stroke-width="2" fill="white"/>
+<circle cx="362.02" cy="262" r="4" fill="#007358"/>
+<text x="23" y="286" text-anchor="end">12</text>
+<path d="M270.68 281H319.44" stroke="#be5200" stroke-width="3"/>
+<circle cx="270.68" cy="281" r="6" stroke="#2052a0" stroke-width="2" fill="white"/>
+<circle cx="319.44" cy="281" r="4" fill="#007358"/>
+</g>
+</g></svg>

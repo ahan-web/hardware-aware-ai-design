@@ -23,6 +23,16 @@ int main(void)
     assert(evaluate(&t, STEADY, STRIDE, &r) == PENDING);
 
     t = trial;
+    for (int i = 0; i < RUNS; ++i)
+        if (t.runs[i].load == STEADY && t.runs[i].path == DIRECT)
+            for (int j = 0; j < SAMPLES; ++j) t.runs[i].latency_ms[j] = 1;
+    assert(evaluate(&t, STEADY, STRIDE, &r) == REVIEW && r.p95_ms[1] == 1);
+    t.frames[0].direct[STRIDE] ^= 1;
+    assert(evaluate(&t, STEADY, STRIDE, &r) == INVALID && r.bad_row == 1);
+    t.count = 0;
+    assert(evaluate(&t, STEADY, STRIDE, &r) == INVALID && r.bad_row == 1);
+
+    t = trial;
     for (int i = 8; i < RUNS; ++i)
         for (int j = 0; j < SAMPLES; ++j) t.runs[i].latency_ms[j] = 44;
     assert(evaluate(&t, SPARSE, STRIDE, &r) == REVIEW && r.p95_ms[0] == 44);

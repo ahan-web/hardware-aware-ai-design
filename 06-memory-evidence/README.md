@@ -2,6 +2,22 @@
 
 [English article](ARTICLE.md) · [한국어 아티클](ARTICLE.ko.md) · [Cover](cover.png)
 
+Which memory figure changed? Count live data and allocated storage separately. A reservation alone cannot show that a buffer used the space.
+
+**Board measurements.** [Sharing weights](../cases/board-results/#weights-and-allocation) reduced unique allocation across three contexts from 176.9 to 127.2 MiB after the first inference. An earlier context duplication test reported smaller buffers but failed output checks. In a separate [fixed-input SRAM test](../cases/board-results/#sram-placement), prioritizing reuse at equal capacity showed no clear additional throughput benefit. [What was checked](ARTICLE.md) · [Placement decision](ADR.md)
+
+| Synthetic comparison | Logical peak | Allocated peak | Fast peak | Transferred |
+| --- | ---: | ---: | ---: | --- |
+| Enable fast storage, off → early | 736 → 736 B | 1024 → 1024 B | 0 → 384 B | NA |
+| Move the block, early → late | 736 → 736 B | 1024 → 1024 B | 384 → 384 B | NA |
+| Grow block A, 384 → 512 B in early | 736 → 736 B | 1024 → 1152 B | 384 → 512 B | NA |
+
+The [last comparison](tests/test_lifetime.py) holds all lifetimes fixed. Both views of A still share one block. A missing release leaves the result incomplete. The tables contain no durations. Check [frame timing](../05-frame-timeline/), [07 detection quality](../07-attention-ablation/) and the [11 channel width example](../11-profile-to-replay/#channel-width-and-latency) separately.
+
+The [C++20 reader](../bench/reader/) keeps an owner alive while a row is borrowed. Its [timing harness](../cases/io-comparison/) holds scratch space for both paths, so skipping a copy cannot demonstrate a reduction in measured peak memory.
+
+**Separate host measurement.** The [dedicated pool sweep](../experiments/memory-pool/) tracks overlapping byte ranges, alignment and returns. In that allocation order, 1,920 B failed and 1,984 B passed. The exercise below uses a different graph and supplied records.
+
 ## C11 host exercise
 
 [Implementation](src/lifetime.c) · [Typed records](src/lifetime.h) · [Tests](tests/test_lifetime.c)

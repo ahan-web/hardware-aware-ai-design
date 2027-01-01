@@ -2,6 +2,59 @@
 
 [English article](ARTICLE.md) · [한국어 아티클](ARTICLE.ko.md) · [Cover](cover.png)
 
+A faster detector can miss more objects at the operating threshold. Compare speed against a model trained on the same budget and check quality against the reference chosen before testing. [Decision](ADR.md) · [Synthetic rejection with invented IDs](../cases/model-change/) · [Synthetic replay](../11-profile-to-replay/)
+
+**Board diagnostic.** [A separate model comparison](../cases/board-results/#model-change-and-missed-detections) showed a gain of 1.39 AP points. At the fixed threshold, the net changes from the comparison baseline were +778 false negatives and −2,724 false positives. The candidate failed the missed-detection limit against a separate quality reference. The published aggregates alone cannot reproduce that decision. The exported models failed the strict coordinate check against their originals. These aggregates cannot isolate an attention change or tell us which object sizes were affected.
+
+## Rank and threshold
+
+These **synthetic scores** belong to a separate single-class example. Each match in the [ranked table](fixtures/ranked_candidates.csv) already has a distinct truth ID within its arm. A dash marks an unmatched prediction. Both arms use the same three truths.
+
+```text
+       Ranked predictions               Kept at score >= 0.70
+rank   A          B                     A             B
+  1    0.97  -    0.95 g1               - g1 g2 g3    g1 g2
+  2    0.91 g1    0.85 g2        0.70   ──────────    ──────────
+  3    0.88 g2    0.42 g3               (none)        g3 -
+  4    0.76 g3    0.38  -               Below threshold
+```
+
+Sum precision at each true positive rank and divide by three. This gives non-interpolated average precision (AP) of (1/2 + 2/3 + 3/4) / 3 = 23/36 for A and 1 for B. At 0.70, misses and false positives (FN/FP) change from 0/1 to 1/0. **Reject B under this example's rule against more misses.** Its third match scores only 0.42. The board criterion and the architecture exercise's AP limits are separate rules. This teaching calculation uses a 0–1 scale and no IoU sweep. The architecture summaries below use AP points and supply no candidate scores.
+
+Run `python3 -B src/operating_point.py` here. Expect exit 1 and `REJECT lost ['g3']`. The [scorer](src/operating_point.py) and [tests](tests/test_operating_point.py) use precision at the end of each tied group for all its matches. Missing ranks leave the decision pending. Changing the cohort, threshold or tie rule invalidates the comparison.
+
+The [model change case](../cases/model-change/) follows the rejection through the simulated active version. For a new miss, trace the same ID through candidate generation, localization, ranking, thresholding and [suppression](../08-yolo-integration-mistakes/). A separate FP budget check can diagnose a threshold effect. Fix any revised threshold on development data before opening a new evaluation set.
+
+## Query positions and reference positions
+
+In a synthetic 3 × 6 grid, keep all 18 queries (Q). Average keys (K) and values (V) separately in horizontal groups of three, giving two references per row. Each dot below is one query–key score.
+
+```text
+       Original K          Pooled K
+       18 columns          6 columns
+Q01    ..................  ......
+Q02    ..................  ......
+Q03    ..................  ......
+Q04    ..................  ......
+Q05    ..................  ......
+Q06    ..................  ......
+Q07    ..................  ......
+Q08    ..................  ......
+Q09    ..................  ......
+Q10    ..................  ......
+Q11    ..................  ......
+Q12    ..................  ......
+Q13    ..................  ......
+Q14    ..................  ......
+Q15    ..................  ......
+Q16    ..................  ......
+Q17    ..................  ......
+Q18    ..................  ......
+       18 × 18 = 324       18 × 6 = 108
+```
+
+Run `python3 -B src/pooling.py` here to [recalculate the shapes](src/pooling.py). The [tests](tests/test_pooling.py) check the group means, reject incomplete groups at a row boundary and require matching K and V grids. There are still 18 output positions. Removing attention is a separate change. Measure quality, latency and [allocated bytes](../06-memory-evidence/) independently.
+
 ## C11 host exercise
 
 [Source](src/ablation.c) · [Types](src/ablation.h) · [Tests](tests/test_ablation.c)
@@ -54,6 +107,12 @@ python3 -B src/compare_variants.py partial
 | partial | 2 | PENDING, busy repeat 2 missing |
 
 ## What was fixed before scoring?
+
+| Quality reference | Timing control |
+| --- | --- |
+| Starting checkpoint before updates. Allow losses of at most 2 overall and 3 small-object AP points. | Unchanged architecture trained for the same 7 epochs and 84 updates. Beat its mean p95 in each load. |
+
+Use [03 FP32 parity](../03-fp32-parity/) and [04 output checks](../04-rknn-output-contract/) for each arm before interpreting the summary.
 
 The plan lists inherited, changed-neighborhood (`adjacent`) and new parameter groups. These describe a toy architecture. The initial state ID identifies the combination of inherited values and any new initialization. Narrowing changes the spatial sampling of keys and values. Omission removes the mixing operation. Local filtering introduces new weights. `early` and `partial` illustrate recording faults for the first and third designs respectively.
 

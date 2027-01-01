@@ -1,0 +1,9 @@
+arm,rank,cohort,threshold,ties,score,truth,matched
+A,1,three,0.70,whole,0.97,-,0
+A,2,three,0.70,whole,0.91,g1,1
+A,3,three,0.70,whole,0.88,g2,1
+A,4,three,0.70,whole,0.76,g3,1
+B,1,three,0.70,whole,0.95,g1,1
+B,2,three,0.70,whole,0.85,g2,1
+B,3,three,0.70,whole,0.42,g3,1
+B,4,three,0.70,whole,0.38,-,0

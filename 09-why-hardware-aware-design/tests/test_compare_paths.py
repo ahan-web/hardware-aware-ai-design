@@ -32,6 +32,19 @@ class Paths(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "frame 1, row 2"):
             self.check("steady")
 
+    def test_one_wrong_byte_blocks_even_a_one_ms_candidate(self):
+        for row in self.runs:
+            if row["load"] == "steady" and row["path"] == "direct":
+                row["latency_ms"] = [1] * 20
+        self.assertEqual(paired(self.data, self.runs, "steady"), (52, 1))
+        self.assertEqual(self.check("steady"), [])
+        self.data["frames"][0]["direct"][5] ^= 1
+        with self.assertRaisesRegex(ValueError, "frame 0, row 1"):
+            self.check("steady")
+        self.runs.clear()
+        with self.assertRaisesRegex(ValueError, "frame 0, row 1"):
+            self.check("steady")
+
     def test_zero_codes_with_plausible_timing(self):
         for frame in self.data["frames"]:
             frame["direct"] = [0] * len(frame["direct"])

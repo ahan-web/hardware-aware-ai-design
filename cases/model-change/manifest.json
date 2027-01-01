@@ -1,0 +1,8 @@
+{
+  "compatible": {
+    "A": {"model": "detector-v1", "preprocess": "resize-v1", "output": "split-v1"},
+    "B": {"model": "detector-v2", "preprocess": "resize-v2", "output": "split-v2"}
+  },
+  "active": "A",
+  "proposal": {"model": "detector-v2", "preprocess": "resize-v2", "output": "split-v2"}
+}

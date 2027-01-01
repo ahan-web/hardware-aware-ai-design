@@ -2,6 +2,16 @@
 
 [English article](ARTICLE.md) · [한국어 아티클](ARTICLE.ko.md) · [Cover](cover.png)
 
+The synthetic waiting case still completes 15 frames each second. Frame 7 takes 186 ms against a 145 ms deadline.
+
+| Quantity | Start | End | Unit |
+| --- | --- | --- | --- |
+| Frame age from reservation | Scheduled release (reservation) | Postprocessing done, including drain | ms per ID |
+| Camera latency | Capture on the board time axis | Postprocessing done | ms per ID |
+| Completion rate | Start of each aligned second | End excluded | completions/s |
+
+A missing capture timestamp leaves camera latency unknown. A missing completion fails the closed trace. Keep [06 storage occupancy](../06-memory-evidence/) separate from these clocks. See the [separate measured I/O results](../cases/board-results/#throughput-and-scheduled-latency) for run-level p95s. [09 compares arrival patterns](../09-why-hardware-aware-design/) and [11 checks deadlines](../11-profile-to-replay/).
+
 ## C11 host exercise
 
 [Implementation](src/timeline.c) · [Typed records](src/timeline.h) · [Tests](tests/test_timeline.c)
