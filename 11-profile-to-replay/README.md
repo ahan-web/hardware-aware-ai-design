@@ -4,7 +4,7 @@
 
 A profile tells us where to investigate. A separate replay checks whether the change preserves outputs and meets the deadline. Predicting latency for an unseen model requires another test.
 
-**Board diagnostic.** In a [separate measured replay](../cases/board-results/#model-change-and-missed-detections), mean run p95 fell from 129.4 to 119.1 ms. At a higher rate both variants overloaded during warm-up. There was no valid p95 there. The candidate also failed a separate quality check. The per-frame deadline rule below belongs to the synthetic exercise. The board averages cannot establish compliance with it.
+**Board diagnostic.** In a [separate measured replay](../cases/board-results/README.md#model-change-and-missed-detections), mean run p95 fell from 129.4 to 119.1 ms. At a higher rate both variants overloaded during warm-up. There was no valid p95 there. The candidate also failed a separate quality check. The per-frame deadline rule below belongs to the synthetic exercise. The board averages cannot establish compliance with it.
 
 | Evidence | What can we check? |
 | --- | --- |

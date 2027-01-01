@@ -2,7 +2,7 @@
 
 [English article](ARTICLE.md) · [한국어 아티클](ARTICLE.ko.md) · [Cover](cover.png)
 
-After [03 FP32 parity](../03-fp32-parity/), check whether the output type, scale and layout preserve the score decisions. For a fixed model, [09 checks the logical bytes](../09-why-hardware-aware-design/) before comparing readers. For a different model, [07 checks quality](../07-attention-ablation/#rank-and-threshold) and the [bundle test](../cases/model-change/) rejects a stale output contract.
+After [03 FP32 parity](../03-fp32-parity/), check whether the output type, scale and layout preserve the score decisions. For a fixed model, [09 checks the logical bytes](../09-why-hardware-aware-design/) before comparing readers. For a different model, [07 checks quality](../07-attention-ablation/README.md#rank-and-threshold) and the [bundle test](../cases/model-change/) rejects a stale output contract.
 
 ## C11 host exercise
 

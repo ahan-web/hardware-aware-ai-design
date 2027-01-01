@@ -6,12 +6,12 @@ Sharing weights across three inference contexts reduced unique buffer allocation
 
 | Board measurement | Baseline → candidate | Scope and decision |
 | --- | ---: | --- |
-| [Unique allocation](cases/board-results/#weights-and-allocation) | 176.9 → 127.2 MiB | Sampled tensor and detection checks passed. The snapshot leaves peak RAM and traffic unknown. |
-| [Unrestricted completions](cases/board-results/#throughput-and-scheduled-latency) | 61.1 → 63.4 fps | Same compiled detector. The two changes were tested together. |
+| [Unique allocation](cases/board-results/README.md#weights-and-allocation) | 176.9 → 127.2 MiB | Sampled tensor and detection checks passed. The snapshot leaves peak RAM and traffic unknown. |
+| [Unrestricted completions](cases/board-results/README.md#throughput-and-scheduled-latency) | 61.1 → 63.4 fps | Same compiled detector. The two changes were tested together. |
 | Regular schedule, mean run p95 | 47.3 → 45.9 ms | Detection files agreed on the collections checked. Integer checks covered a smaller sample. |
 | Lighter schedule, mean run p95 | 50.0 → 62.4 ms | Slower in five of six pairs. [Why keep two readers?](09-why-hardware-aware-design/ADR.md) |
 
-Each reported timing estimate uses six run pairs on one board. Scheduled latency is the mean of the six run-level p95s. Changes use unrounded measurements. [Board results and paired intervals](cases/board-results/) · [Board account](09-why-hardware-aware-design/ARTICLE.md) · [Diagnostic model comparison and rejection](cases/board-results/#model-change-and-missed-detections)
+Each reported timing estimate uses six run pairs on one board. Scheduled latency is the mean of the six run-level p95s. Changes use unrounded measurements. [Board results and paired intervals](cases/board-results/) · [Board account](09-why-hardware-aware-design/ARTICLE.md) · [Diagnostic model comparison and rejection](cases/board-results/README.md#model-change-and-missed-detections)
 
 ## Two experiments on a Linux host
 
@@ -30,7 +30,7 @@ On one x86-64 host, a single scan of synthetic 17-byte rows took less time with 
 
 ## Follow four synthetic host exercises
 
-The examples below illustrate the decisions. They cannot reproduce the board measurements. Run the [model change tests](cases/model-change/#run-the-rejection) separately.
+The examples below illustrate the decisions. They cannot reproduce the board measurements. Run the [model change tests](cases/model-change/README.md#run-the-rejection) separately.
 
 | Start here | What changes the decision? | Source and tests |
 | --- | --- | --- |

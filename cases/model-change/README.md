@@ -7,7 +7,7 @@
 | A | 23/36 ≈ 0.638889 | 0 | 1 | Active |
 | B | 1 | 1 | 0 | Rejected |
 
-The [board comparison](../board-results/#model-change-and-missed-detections) reports only net changes in false positives and false negatives from a separate evaluation. The IDs and scores here are invented.
+The [board comparison](../board-results/README.md#model-change-and-missed-detections) reports only net changes in false positives and false negatives from a separate evaluation. The IDs and scores here are invented.
 
 ## Run the rejection
 
@@ -34,7 +34,7 @@ Run here with Python 3.10+, a POSIX shell, `mktemp`, `grep` and a C11 compiler. 
 )
 ```
 
-The C demo uses [typed records](quality.h) in rank order and reports the lost ID mask 4 (bit 2 for g3). Python reads the [manifest](manifest.json) and the [07 candidate table](../../07-attention-ablation/fixtures/ranked_candidates.csv). Run the [07 reference calculation](../../07-attention-ablation/#rank-and-threshold) to check each fraction. Scores in C are integer hundredths. The Python reference uses exact fractions for AP.
+The C demo uses [typed records](quality.h) in rank order and reports the lost ID mask 4 (bit 2 for g3). Python reads the [manifest](manifest.json) and the [07 candidate table](../../07-attention-ablation/fixtures/ranked_candidates.csv). Run the [07 reference calculation](../../07-attention-ablation/README.md#rank-and-threshold) to check each fraction. Scores in C are integer hundredths. The Python reference uses exact fractions for AP.
 
 ## What can block a change?
 

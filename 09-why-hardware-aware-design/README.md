@@ -3,7 +3,7 @@
 [English article](ARTICLE.md) · [한국어 아티클](ARTICLE.ko.md) · [Cover](cover.png)
 
 > **Board observation**
-> With the compiled model fixed, changing input synchronization and direct output access together improved unrestricted throughput. Under lighter load, one detector's p95 latency rose. I kept the original path available. [Measured results and paired intervals](../cases/board-results/#throughput-and-scheduled-latency) show the mean of run p95s rising from 50.0 to 62.4 ms, with higher p95 in five of six pairs. [Read the comparison](ARTICLE.md) · [Decision and maintenance cost](ADR.md)
+> With the compiled model fixed, changing input synchronization and direct output access together improved unrestricted throughput. Under lighter load, one detector's p95 latency rose. I kept the original path available. [Measured results and paired intervals](../cases/board-results/README.md#throughput-and-scheduled-latency) show the mean of run p95s rising from 50.0 to 62.4 ms, with higher p95 in five of six pairs. [Read the comparison](ARTICLE.md) · [Decision and maintenance cost](ADR.md)
 >
 > The detection files agreed on the collections checked. Integer comparisons covered a smaller sample. In an earlier output-only trial on other variants, the box count looked plausible but all raw codes were zero. We excluded that path from timing. The combined gain cannot be assigned to either change alone.
 
@@ -13,7 +13,7 @@
 
 [Output bytes](fixtures/output.json) · [Timing lists](fixtures/runs.json) · [Python reader](src/compare_paths.py) · [Failure tests](tests/test_compare_paths.py)
 
-The tests first give the direct reader a synthetic 1 ms p95, then flip one useful byte. Even that apparent speedup earns no comparison. The first mismatch is in frame 0, row 1. Padding can change without affecting the result. A real reader must also respect the [output contract](../04-rknn-output-contract/) and [buffer lifetime](../06-memory-evidence/). See [05](../05-frame-timeline/) for queueing time and [07](../07-attention-ablation/#rank-and-threshold) for the separate quality check when a model changes.
+The tests first give the direct reader a synthetic 1 ms p95, then flip one useful byte. Even that apparent speedup earns no comparison. The first mismatch is in frame 0, row 1. Padding can change without affecting the result. A real reader must also respect the [output contract](../04-rknn-output-contract/) and [buffer lifetime](../06-memory-evidence/). See [05](../05-frame-timeline/) for queueing time and [07](../07-attention-ablation/README.md#rank-and-threshold) for the separate quality check when a model changes.
 
 ## C11 host exercise
 

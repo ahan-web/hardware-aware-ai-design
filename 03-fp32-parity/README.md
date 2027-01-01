@@ -2,7 +2,7 @@
 
 [English article](ARTICLE.md) · [한국어 아티클](ARTICLE.ko.md) · [Cover](cover.png)
 
-Check each graph against its own reference before comparing models. Here a rounding change can replace the suppression winner. Next, verify the [04 integer output contract](../04-rknn-output-contract/) before judging [07 operating errors](../07-attention-ablation/#rank-and-threshold). The [model change case](../cases/model-change/) assumes those earlier checks have already been made.
+Check each graph against its own reference before comparing models. Here a rounding change can replace the suppression winner. Next, verify the [04 integer output contract](../04-rknn-output-contract/) before judging [07 operating errors](../07-attention-ablation/README.md#rank-and-threshold). The [model change case](../cases/model-change/) assumes those earlier checks have already been made.
 
 ## C11 host exercise
 

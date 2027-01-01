@@ -4,7 +4,7 @@
 
 A faster detector can miss more objects at the operating threshold. Compare speed against a model trained on the same budget and check quality against the reference chosen before testing. [Decision](ADR.md) · [Synthetic rejection with invented IDs](../cases/model-change/) · [Synthetic replay](../11-profile-to-replay/)
 
-**Board diagnostic.** [A separate model comparison](../cases/board-results/#model-change-and-missed-detections) showed a gain of 1.39 AP points. At the fixed threshold, the net changes from the comparison baseline were +778 false negatives and −2,724 false positives. The candidate failed the missed-detection limit against a separate quality reference. The published aggregates alone cannot reproduce that decision. The exported models failed the strict coordinate check against their originals. These aggregates cannot isolate an attention change or tell us which object sizes were affected.
+**Board diagnostic.** [A separate model comparison](../cases/board-results/README.md#model-change-and-missed-detections) showed a gain of 1.39 AP points. At the fixed threshold, the net changes from the comparison baseline were +778 false negatives and −2,724 false positives. The candidate failed the missed-detection limit against a separate quality reference. The published aggregates alone cannot reproduce that decision. The exported models failed the strict coordinate check against their originals. These aggregates cannot isolate an attention change or tell us which object sizes were affected.
 
 ## Rank and threshold
 

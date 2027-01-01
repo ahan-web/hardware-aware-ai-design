@@ -10,7 +10,7 @@ The synthetic waiting case still completes 15 frames each second. Frame 7 takes 
 | Camera latency | Capture on the board time axis | Postprocessing done | ms per ID |
 | Completion rate | Start of each aligned second | End excluded | completions/s |
 
-A missing capture timestamp leaves camera latency unknown. A missing completion fails the closed trace. Keep [06 storage occupancy](../06-memory-evidence/) separate from these clocks. See the [separate measured I/O results](../cases/board-results/#throughput-and-scheduled-latency) for run-level p95s. [09 compares arrival patterns](../09-why-hardware-aware-design/) and [11 checks deadlines](../11-profile-to-replay/).
+A missing capture timestamp leaves camera latency unknown. A missing completion fails the closed trace. Keep [06 storage occupancy](../06-memory-evidence/) separate from these clocks. See the [separate measured I/O results](../cases/board-results/README.md#throughput-and-scheduled-latency) for run-level p95s. [09 compares arrival patterns](../09-why-hardware-aware-design/) and [11 checks deadlines](../11-profile-to-replay/).
 
 ## C11 host exercise
 
